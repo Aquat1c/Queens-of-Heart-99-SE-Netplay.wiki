@@ -1,6 +1,6 @@
 # Online session flow
 
-This page follows one online session through the caster: hosting, joining, the control handshake, route selection, the measured delay/rollback screen, the commit, the launch, and how each step fails. The code is in [Main.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/Main.cpp). The launcher steps are on [Caster](Caster), the pacing maths on [Rollback and pacing](Rollback-and-Pacing), spectator serving on [Spectating](Spectating), NAT traversal on [Networking and NAT](Networking-and-NAT), the traffic relay on [Relay](Relay), and rematch on [Rematch](Rematch).
+This page follows one online session through the caster: hosting, joining, the control handshake, route selection, the measured delay/rollback screen, the commit, the launch, and how each step fails. The code is in [Main.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/Main.cpp). The launcher steps are on [Caster](Caster), the pacing maths on [Rollback and pacing](Rollback-and-Pacing), spectator serving on [Spectating](Spectating), NAT traversal on [Networking and NAT](Networking-and-NAT), the traffic relay on [Relay](Relay), and rematch on [Rematch](Rematch).
 
 ## Terms
 

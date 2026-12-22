@@ -36,7 +36,7 @@ Two generations of the pipeline exist in the source:
 
 ## Recording
 
-Files: [ReplayRecorderHost.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecorderHost.h), [ReplayRecorderHost.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecorderHost.cpp).
+Files: [ReplayRecorderHost.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecorderHost.h), [ReplayRecorderHost.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecorderHost.cpp).
 
 ### Start order
 
@@ -104,7 +104,7 @@ Legacy host differences (wire v1): one flat terminal message covers every way a 
 
 ## Library layout and naming
 
-Files: [ReplaySetNaming.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplaySetNaming.h), [ReplaySetNaming.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplaySetNaming.cpp).
+Files: [ReplaySetNaming.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplaySetNaming.h), [ReplaySetNaming.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplaySetNaming.cpp).
 
 A library looks like this:
 
@@ -159,7 +159,7 @@ The folders are resolved at `RecorderGameBegin`, because that is the only place 
 
 ## Battle log
 
-Files: [ReplayBattleLog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLog.h), [ReplayBattleLog.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLog.cpp) (the line format, no disk), [ReplayBattleLogFile.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLogFile.h), [ReplayBattleLogFile.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLogFile.cpp) (reading and appending).
+Files: [ReplayBattleLog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLog.h), [ReplayBattleLog.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLog.cpp) (the line format, no disk), [ReplayBattleLogFile.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLogFile.h), [ReplayBattleLogFile.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLogFile.cpp) (reading and appending).
 
 `battles.q99log` sits at the library root. The caster appends one line per finished game as it is published. It is history, not an index: rows survive the replay being renamed, moved, trashed or purged. It is also not the library. Deleting it loses the history and no games, and it can be rebuilt from the replay files.
 
@@ -249,7 +249,7 @@ The format has no escaping, so the sanitizer is the format. An unsanitized TAB w
 
 ## Battle statistics
 
-Files: [ReplayBattleStats.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleStats.h), [ReplayBattleStats.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleStats.cpp).
+Files: [ReplayBattleStats.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleStats.h), [ReplayBattleStats.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleStats.cpp).
 
 Pure aggregation over decoded rows: no files, no clock, no UI. Everything is integer.
 
@@ -299,7 +299,7 @@ An all-zero set UUID is not an identity. The grouping key carries a namespace: 0
 
 ## Library scanner and catalog
 
-Files: [ReplayCatalog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCatalog.h), [ReplayCatalog.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCatalog.cpp).
+Files: [ReplayCatalog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCatalog.h), [ReplayCatalog.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCatalog.cpp).
 
 The catalog is a worker-thread scanner that publishes immutable snapshots with stable ids, a pure filter/sort engine, and a derived cache.
 
@@ -376,7 +376,7 @@ A replay of unknown source is never hidden by a source filter.
 
 ## Browser model
 
-Files: [ReplayBrowserModel.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrowserModel.h), [ReplayBrowserModel.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrowserModel.cpp).
+Files: [ReplayBrowserModel.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrowserModel.h), [ReplayBrowserModel.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrowserModel.cpp).
 
 The renderer-independent Replays page: selection, query, filter state, action availability with typed disable reasons, and every file operation. Renderers draw this model; they do not reimplement compatibility, status text, roster presentation or file policy.
 
@@ -472,7 +472,7 @@ Actions: watch set, watch match, start at round, verify file, verify simulation,
 
 ## Folder playback
 
-File: [ReplayFolderPlayback.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayFolderPlayback.h).
+File: [ReplayFolderPlayback.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayFolderPlayback.h).
 
 `folderPlaybackOrder()` freezes the play order of one directory, independent of the browser's search and display sort.
 
@@ -487,7 +487,7 @@ File: [ReplayFolderPlayback.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-
 
 ### Legacy (v1) decision
 
-Files: [ReplayCompatibility.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibility.h), [ReplayCompatibility.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibility.cpp).
+Files: [ReplayCompatibility.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibility.h), [ReplayCompatibility.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibility.cpp).
 
 `evaluate()` is a pure function of two structs (the installed side and the file side). No I/O, no globals, no override parameter. It considers ten identities, each with its own reason code:
 
@@ -513,7 +513,7 @@ Rules:
 
 ### Content manifest
 
-The content manifest is a deterministic root over the game directory. The caster builds it with `ContentManifestBuilder::build`, called from [Main.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/Main.cpp), and keeps the result until the game directory changes.
+The content manifest is a deterministic root over the game directory. The caster builds it with `ContentManifestBuilder::build`, called from [Main.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/Main.cpp), and keeps the result until the game directory changes.
 
 - What is hashed is a conservative superset: every file under the game directory except explicit exclusions. A modded asset reports a content mismatch.
 - Excluded directories (any depth, case-insensitive): `logs`, `replays`, `profiles`, `screenshots`, `.trash`, `.cache`, `build`, `dist`, `docs`, `licenses`.
@@ -529,7 +529,7 @@ The cache file lives inside the game directory at `.cache\qoh99-content-hashes.b
 
 ### Q99R-v2 decision and preflight
 
-Files: [ReplayCompatibilityV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibilityV2.h), [ReplayCompatibilityV2.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibilityV2.cpp), [ReplayProductV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayProductV2.h), [ReplayProductV2.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayProductV2.cpp).
+Files: [ReplayCompatibilityV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibilityV2.h), [ReplayCompatibilityV2.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibilityV2.cpp), [ReplayProductV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayProductV2.h), [ReplayProductV2.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayProductV2.cpp).
 
 This layer has no filesystem API. The parser supplies one normalized game plus source proofs; the broker holds only records and opaque identity values. The caster-side source identity (derived from the platform file id or the browser's selected-file identity) is never serialized to the DLL and is not a path.
 
@@ -562,7 +562,7 @@ Preflight (`ReplayBrokerV2::prepare`) fully validates and prebuffers before retu
 
 ## Playback broker
 
-Files: [ReplayBrokerV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrokerV2.h), [ReplayBrokerV2.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrokerV2.cpp).
+Files: [ReplayBrokerV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrokerV2.h), [ReplayBrokerV2.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrokerV2.cpp).
 
 ### Lifecycle
 
@@ -627,14 +627,14 @@ Tests use in-memory implementations of the listener, connection and process-moni
 
 ### Playback outcome
 
-File: [ReplayPlaybackOutcome.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayPlaybackOutcome.h).
+File: [ReplayPlaybackOutcome.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayPlaybackOutcome.h).
 
 - `replayClosedBeforeResultV2()`: closing the native game window can end IPC before a typed `UserExit` is sent. For an interactive run with a clean native exit, no playback result, and a MissingResult or ProcessExitedWithoutResult state, the caster treats it as "closed by the user". This outcome does not manufacture a result and does not advance a folder.
 - `replayPlaybackCompletionTextV2()` gives the completion text per result reason: byte-exact verified, behaviour-verified, finished with differences from the recording, or plain "finished".
 
 ### Legacy broker (wire v1)
 
-Files: [ReplayBroker.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBroker.h), [ReplayBroker.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBroker.cpp).
+Files: [ReplayBroker.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBroker.h), [ReplayBroker.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBroker.cpp).
 
 The legacy broker serves a v1 session file over `qipc::ipcReplayBrokerPipeName`. Its rules:
 
@@ -652,7 +652,7 @@ The v1 frame header ("QRP1", 44 bytes plus payload) is defined in `src/replay/Re
 
 ## Annotations
 
-Files: [ReplayAnnotations.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayAnnotations.h), [ReplayAnnotations.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayAnnotations.cpp).
+Files: [ReplayAnnotations.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayAnnotations.h), [ReplayAnnotations.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayAnnotations.cpp).
 
 Annotations are local, mutable, user-owned metadata for an immutable replay: favorite, local title override, tags, note, verification history, and recovery/export provenance. They live in a separate sidecar store and are never written into the `.q99r` container.
 
@@ -679,21 +679,21 @@ The store is an untrusted input (users can edit it or copy it between machines).
 
 | File | Holds |
 | --- | --- |
-| [ReplayRecorderHost.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecorderHost.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecorderHost.cpp) | recorder pipe hosts (legacy and V3), validation, folder resolution, battle log append |
-| [ReplaySetNaming.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplaySetNaming.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplaySetNaming.cpp) | kind folder, set folder and file token names |
-| [ReplayBattleLog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLog.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLog.cpp) | battle log line format |
-| [ReplayBattleLogFile.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLogFile.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleLogFile.cpp) | battle log append and read |
-| [ReplayBattleStats.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleStats.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBattleStats.cpp) | statistics over battle log rows |
-| [ReplayCatalog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCatalog.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCatalog.cpp) | scanner, snapshots, cache, filter and sort |
-| [ReplayBrowserModel.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrowserModel.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrowserModel.cpp) | browser state, presentation text, actions, trash |
-| [ReplayAnnotations.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayAnnotations.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayAnnotations.cpp) | sidecar annotation store |
-| [ReplayCompatibility.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibility.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibility.cpp) | legacy decision, content manifest, content hash cache |
-| [ReplayCompatibilityV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibilityV2.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayCompatibilityV2.cpp) | v2 decision, preflight, prepared replay |
-| [ReplayProductV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayProductV2.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayProductV2.cpp) | parser output to preflight input |
-| [ReplayBrokerV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrokerV2.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBrokerV2.cpp) | wire-v3 playback broker, Win32 pipe transport |
-| [ReplayBroker.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBroker.h) / [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayBroker.cpp) | legacy playback broker |
-| [ReplayFolderPlayback.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayFolderPlayback.h) | folder play order and completion test |
-| [ReplayPlaybackOutcome.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayPlaybackOutcome.h) | closed-before-result outcome and completion text |
+| [ReplayRecorderHost.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecorderHost.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecorderHost.cpp) | recorder pipe hosts (legacy and V3), validation, folder resolution, battle log append |
+| [ReplaySetNaming.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplaySetNaming.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplaySetNaming.cpp) | kind folder, set folder and file token names |
+| [ReplayBattleLog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLog.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLog.cpp) | battle log line format |
+| [ReplayBattleLogFile.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLogFile.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleLogFile.cpp) | battle log append and read |
+| [ReplayBattleStats.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleStats.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBattleStats.cpp) | statistics over battle log rows |
+| [ReplayCatalog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCatalog.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCatalog.cpp) | scanner, snapshots, cache, filter and sort |
+| [ReplayBrowserModel.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrowserModel.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrowserModel.cpp) | browser state, presentation text, actions, trash |
+| [ReplayAnnotations.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayAnnotations.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayAnnotations.cpp) | sidecar annotation store |
+| [ReplayCompatibility.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibility.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibility.cpp) | legacy decision, content manifest, content hash cache |
+| [ReplayCompatibilityV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibilityV2.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayCompatibilityV2.cpp) | v2 decision, preflight, prepared replay |
+| [ReplayProductV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayProductV2.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayProductV2.cpp) | parser output to preflight input |
+| [ReplayBrokerV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrokerV2.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBrokerV2.cpp) | wire-v3 playback broker, Win32 pipe transport |
+| [ReplayBroker.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBroker.h) / [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayBroker.cpp) | legacy playback broker |
+| [ReplayFolderPlayback.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayFolderPlayback.h) | folder play order and completion test |
+| [ReplayPlaybackOutcome.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayPlaybackOutcome.h) | closed-before-result outcome and completion text |
 
 Tests live in `src/client/replay/tests/`: `test_replay_battle_log.cpp`, `test_replay_battle_log_file.cpp`, `test_replay_battle_stats.cpp`, `test_replay_broker_v2.cpp`, `test_replay_browser_model.cpp`, `test_replay_catalog.cpp`, `test_replay_compatibility.cpp`, `test_replay_incomplete_playback.cpp`, `test_replay_set_naming.cpp`.
 

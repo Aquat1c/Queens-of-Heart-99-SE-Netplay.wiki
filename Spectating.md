@@ -25,9 +25,9 @@ Related pages:
 
 ## Overview of the pipeline
 
-1. The host's game publishes confirmed records, set events and a terminal into a local pipe ([SpectatorPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorPublisher.h)).
-2. The host's caster sidecar spools them into an archive and runs a `SpectatorSource` that fans them out to viewers ([SpectatorSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSession.h)). See [Spectator-Sidecar.md](Spectator-Sidecar).
-3. A viewer's caster runs a preflight that proves a route and a credential ([SpectatorRoute.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorRoute.h)), then launches the game and hands it the proved socket.
+1. The host's game publishes confirmed records, set events and a terminal into a local pipe ([SpectatorPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorPublisher.h)).
+2. The host's caster sidecar spools them into an archive and runs a `SpectatorSource` that fans them out to viewers ([SpectatorSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSession.h)). See [Spectator-Sidecar.md](Spectator-Sidecar).
+3. A viewer's caster runs a preflight that proves a route and a credential ([SpectatorRoute.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorRoute.h)), then launches the game and hands it the proved socket.
 4. The viewer's game runs a `SpectatorViewer`, which verifies the chain, buffers records and feeds them to the simulation.
 
 ## The game-side publisher
@@ -128,7 +128,7 @@ QSP4 is a spectator capability, not a replay-recording preference. It is used wh
 - One queue slot is reserved for an open game's End and one for the later SetSeal. Ordinary and Begin publications need more than 2 free slots, End needs more than 1, and Seal may take the last slot. A palette is ordinary traffic and cannot consume the reserved slots.
 - Begin and End are one pipe message each, so the sidecar archive never observes half of a composite.
 
-[SpectatorReplayPublisherV4.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorReplayPublisherV4.h) adapts the per-game replay recording coordinator's output to this stream. It is independent of the replay recorder host and of the record-enabled setting: replay recording and spectator publication share the coordinator seam but are separate sinks.
+[SpectatorReplayPublisherV4.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorReplayPublisherV4.h) adapts the per-game replay recording coordinator's output to this stream. It is independent of the replay recorder host and of the record-enabled setting: replay recording and spectator publication share the coordinator seam but are separate sinks.
 
 - Begin and Tick use the ordinary path. End uses the reserved path. SetSeal is separate from the per-game End and may only follow a closed game.
 - Confirmed records outside an explicit replay range keep the connected set continuous but are marked so they cannot be mistaken for replay input.
@@ -139,7 +139,7 @@ QSP4 is a spectator capability, not a replay-recording preference. It is used wh
 
 ## The set model
 
-[SpectatorSetArchive.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSetArchive.h) holds the set, match and session event model. It is pure: no clock, no game addresses, no I/O.
+[SpectatorSetArchive.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSetArchive.h) holds the set, match and session event model. It is pure: no clock, no game addresses, no I/O.
 
 ### Rules
 
@@ -224,9 +224,9 @@ A viewer starts each set at its first frame. It boots from the set's start descr
 
 ### Preflight before process creation
 
-The central contract of [SpectatorRoute.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorRoute.h): a wrong key, dead source, stale session, bad port, unavailable archive, full host or unreachable NAT route fails in the caster, with one specific user-facing reason, and leaves no game process and no reserved capacity slot behind. Preflight never creates a process. `ok == true` means a specific endpoint answered with a verified, session-scoped, contract-matching QSP message.
+The central contract of [SpectatorRoute.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorRoute.h): a wrong key, dead source, stale session, bad port, unavailable archive, full host or unreachable NAT route fails in the caster, with one specific user-facing reason, and leaves no game process and no reserved capacity slot behind. Preflight never creates a process. `ok == true` means a specific endpoint answered with a verified, session-scoped, contract-matching QSP message.
 
-The whole state machine is driven through an I/O seam (`RouteIo`), so every outcome is unit-tested with a scripted implementation and no socket. The production `RouteIo` lives in [SpectatorRoute.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorRoute.cpp) so the header stays free of winsock. Endpoints are a plain struct (host-order port, network-order address), not a sockaddr, for the same reason.
+The whole state machine is driven through an I/O seam (`RouteIo`), so every outcome is unit-tested with a scripted implementation and no socket. The production `RouteIo` lives in [SpectatorRoute.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorRoute.cpp) so the header stays free of winsock. Endpoints are a plain struct (host-order port, network-order address), not a sockaddr, for the same reason.
 
 The route layer performs no DNS. The caller resolves the punch relay once and passes the address; the route code uses exactly that address for data, admission and release. A zero address means the caster could not resolve it and the punch assist is skipped. The assist is an optimisation over the relay lane, never a requirement for it.
 
@@ -396,7 +396,7 @@ A route that dies mid-stream is re-established without discarding verified recor
 
 ## The source state machine
 
-`SpectatorSource` in [SpectatorSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSession.h) is a pure fanout state machine. A socket adapter supplies opaque endpoint tokens, feeds datagrams and transmits poll results. All clocks are caller-provided monotonic milliseconds.
+`SpectatorSource` in [SpectatorSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSession.h) is a pure fanout state machine. A socket adapter supplies opaque endpoint tokens, feeds datagrams and transmits poll results. All clocks are caller-provided monotonic milliseconds.
 
 ### Limits and timers
 
@@ -574,15 +574,15 @@ A topology handoff can move a viewer to a new parent source without a resume. Se
 
 ## Buffering, catch-up and the wait ladder
 
-The playback policy is pure code in [SpectatorPlaybackPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/SpectatorPlaybackPolicy.h); the game runtime calls it from its spectator driver. Records arrive at about 60.6 per second, so 120 records is two seconds.
+The playback policy is pure code in [SpectatorPlaybackPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/SpectatorPlaybackPolicy.h); the game runtime calls it from its spectator driver. Records arrive at about 60.6 per second, so 36 records is about 0.6 seconds.
 
 ### The cushion
 
 A live viewer is latency-biased: being a few seconds behind costs an observer nothing, and every visible hitch costs the picture.
 
-- Playback primes when 120 records (two seconds) are buffered. The live target is also 120 records.
-- After an underrun, playback resumes at 90 records (a second and a half) instead of the full prime. The elastic cadence rebuilds the rest.
-- Each underrun episode (primed, then empty) raises the live target by 120 records, up to 360 extra. Priming, rebuffering and the catch-up band move with the bonus. The elastic watermarks do not.
+- Playback primes when 36 records (~0.6 s) are buffered. The live target is also 36 records.
+- After an underrun, playback resumes at 24 records (~0.4 s) instead of the full prime. The elastic cadence rebuilds the rest.
+- Each underrun episode (primed, then empty) raises the live target by 12 records (~0.2 s), up to 48 extra (84 total, ~1.4 s), decaying by 1 record every 15 seconds of healthy playback. Priming, rebuffering and the catch-up band move with the bonus. The elastic watermarks do not.
 - An empty buffer counts as an underrun only when the source had something the viewer failed to get: the source frontier is unknown, or it differs from the viewer's received cursor. Draining to empty because the match is not advancing is not an underrun and does not grow the cushion.
 
 Priming has three escapes besides a full cushion. An empty buffer never primes.
@@ -597,24 +597,24 @@ The dwell is measured on the source's own frontier, not on the viewer's receive 
 
 ### Elastic slow-down
 
-Below one second of queued play the viewer reduces record consumption by repeating the last presented frame at evenly spread slots. It never invents or skips a record.
+Below 18 records (~0.3 s) of queued play the viewer reduces record consumption by repeating the last presented frame at evenly spread slots. It never invents or skips a record.
 
 | Buffered records | Speed |
 | --- | --- |
-| 60 or more | 1000 permille |
-| 30 to 59 | 970 |
-| 15 to 29 | 900 |
-| 1 to 14 | 750 |
+| 18 or more | 1000 permille |
+| 12 to 17 | 970 |
+| 6 to 11 | 900 |
+| 1 to 5 | 750 |
 | 0 | 0 (hold) |
 
 The cadence uses a Bresenham-style credit: 900 permille spreads 90 advances over 100 slots instead of clustering ten holds. The watermarks sit below the rebuffer level, so a healthy viewer at its target never touches them.
 
 ### Catch-up
 
-- In gameplay, automatic catch-up engages above the live target plus 300 records (five seconds) and disengages only at or below the target. Everything inside the band is kept as margin and never chased.
+- In gameplay, automatic catch-up engages above the live target plus 30 records (66 records, ~1.1 s with zero bonus) and disengages only at or below the target. Everything inside the band is kept as margin and never chased. Automatic catch-up is disabled during `--from-start` archive replay until the viewer reaches live or requests catch-up.
 - Outside gameplay (menus, character select, loading, results) catch-up engages whenever anything sits above the live target and runs at the maximum.
-- A viewer's jump-to-live or fast-forward request runs at the maximum in any phase, until the live target. It terminates even when no automatic episode was entered.
-- The speed ladder in gameplay, by excess above the target: 2x by default, 4x above 1,200 records (20 s), 8x above 2,400 (40 s), 16x above 4,800 (80 s), 24x above 9,600 (160 s). The maximum is 24x.
+- A viewer's jump-to-live or fast-forward request runs at the maximum in any phase, staying latched across brief receive-buffer dips until playback is within the live target of the source frontier. It terminates even when no automatic episode was entered.
+- Gameplay has two rungs above the hysteresis band: gentle 2x inside the sprint band, and a latched 24x sprint once backlog exceeds the live target plus 120 records (156 records, ~2.6 s with zero bonus) or during the initial join backlog. The maximum is 24x.
 - A fractional speed is paid with the same credit scheme as the elastic cadence, never as a burst.
 - One outer presentation slot may run several archived ticks. The real bound is a wall-clock slice per slot: 24 ms in gameplay (about ten ticks, so a catching-up viewer presents near 40 Hz) and 60 ms outside gameplay.
 - Catch-up must yield on a dispatcher boundary, a gameplay boundary, a phase boundary, or whenever the current scene differs from the requested scene. The game consumes a scene request outside the hooked dispatcher, so another archived tick before that transition would observe the old scene.
@@ -683,7 +683,7 @@ The production playback tests assert the behaviour the cushion must deliver unde
 
 ## Saving a replay from a spectated stream
 
-[SpectatorReplaySaveAdapter.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorReplaySaveAdapter.h) saves replays on the viewer's caster from the QSP4 stream. The viewer sidecar commits into the connected archive first. The adapter is a sibling consumer of those validated commits; it never sees raw packets or presentation ticks.
+[SpectatorReplaySaveAdapter.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorReplaySaveAdapter.h) saves replays on the viewer's caster from the QSP4 stream. The viewer sidecar commits into the connected archive first. The adapter is a sibling consumer of those validated commits; it never sees raw packets or presentation ticks.
 
 - It runs only on the replay-save worker and performs at most a caller-given number of sink operations per call, so it never blocks the viewer network owner.
 - The concrete replay writer stays private to the caster. The adapter talks to a small transaction sink.
@@ -695,12 +695,12 @@ The production playback tests assert the behaviour the cushion must deliver unde
 
 | File | Holds |
 | --- | --- |
-| [SpectatorRoute.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorRoute.h), [SpectatorRoute.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorRoute.cpp) | spectate key parser, target and candidate model, failure taxonomy, preflight state machine, production `RouteIo`, relay lane client, route migration, log redaction |
-| [test_spectator_route.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/tests/test_spectator_route.cpp) | scripted-`RouteIo` tests for every preflight outcome, the relay envelope and the socket handoff |
-| [SpectatorSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSession.h), [SpectatorSession.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSession.cpp) | `SpectatorSource` fanout and `SpectatorViewer` receive state machines |
-| [SpectatorSetArchive.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSetArchive.h), [SpectatorSetArchive.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorSetArchive.cpp) | set event model, event digest fold, timeline order rules, match index |
-| [test_spectator_production.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/tests/test_spectator_production.cpp) | fairness, control reservation and playback tests at production budgets; grant and relay adapter tests |
-| [SpectatorPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorPublisher.h), [SpectatorPublisher.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorPublisher.cpp) | game-side publication ring, pipe framing, worker, terminals |
-| [SpectatorPublisherV4.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorPublisherV4.cpp) | QSP4 connected-publication queue with reserved End and Seal slots |
-| [SpectatorReplayPublisherV4.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorReplayPublisherV4.h), [SpectatorReplayPublisherV4.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorReplayPublisherV4.cpp) | adapter from the replay recording coordinator to the QSP4 stream |
-| [SpectatorReplaySaveAdapter.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorReplaySaveAdapter.h), [SpectatorReplaySaveAdapter.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorReplaySaveAdapter.cpp) | viewer-caster replay saving from validated QSP4 commits |
+| [SpectatorRoute.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorRoute.h), [SpectatorRoute.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorRoute.cpp) | spectate key parser, target and candidate model, failure taxonomy, preflight state machine, production `RouteIo`, relay lane client, route migration, log redaction |
+| [test_spectator_route.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/tests/test_spectator_route.cpp) | scripted-`RouteIo` tests for every preflight outcome, the relay envelope and the socket handoff |
+| [SpectatorSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSession.h), [SpectatorSession.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSession.cpp) | `SpectatorSource` fanout and `SpectatorViewer` receive state machines |
+| [SpectatorSetArchive.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSetArchive.h), [SpectatorSetArchive.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorSetArchive.cpp) | set event model, event digest fold, timeline order rules, match index |
+| [test_spectator_production.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/tests/test_spectator_production.cpp) | fairness, control reservation and playback tests at production budgets; grant and relay adapter tests |
+| [SpectatorPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorPublisher.h), [SpectatorPublisher.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorPublisher.cpp) | game-side publication ring, pipe framing, worker, terminals |
+| [SpectatorPublisherV4.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorPublisherV4.cpp) | QSP4 connected-publication queue with reserved End and Seal slots |
+| [SpectatorReplayPublisherV4.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorReplayPublisherV4.h), [SpectatorReplayPublisherV4.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorReplayPublisherV4.cpp) | adapter from the replay recording coordinator to the QSP4 stream |
+| [SpectatorReplaySaveAdapter.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorReplaySaveAdapter.h), [SpectatorReplaySaveAdapter.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorReplaySaveAdapter.cpp) | viewer-caster replay saving from validated QSP4 commits |

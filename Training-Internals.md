@@ -8,26 +8,26 @@ All paths are under `src/training/`.
 
 | File | What it holds |
 |---|---|
-| [TrainingTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingTypes.h) | Portable policy enums, limits, `TrainingCommandV1`, `TrainingStatusV1`, the tier ladder, ingress validation, coalescing, the pure resource planners |
-| [TrainingGameIntegration.inl](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingGameIntegration.inl) | The game-thread runtime: step gate, hooks, compose, command handlers, transactions, status publish, logs |
-| [TrainingCommandQueue.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingCommandQueue.h) / `.cpp` | Render-thread to game-thread command queue |
-| [TrainingStatusPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingStatusPublisher.h) / `.cpp` | Seqlock that carries `TrainingStatusV1` to the wrapper |
-| [TrainingStatusMessage.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingStatusMessage.h) | Status event / mode / tone enums for the HUD status line |
-| [TrainingInput.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingInput.h) / `.cpp` | Hotkey edge poll, rearm machine, final fight-mask composition |
-| [TrainingDummy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingDummy.h) / `.cpp` | Dummy posture resolution, guard decision, release gates |
-| [TrainingGuardTiming.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingGuardTiming.h) | When the dummy guards (always / after hit / until first block) |
-| [TrainingMacros.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingMacros.h) / `.cpp` | Recording and playback state machine, generated sequences, buffered reversal |
-| [TrainingRecovery.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingRecovery.h) / `.cpp` | The manual-recovery (tech) controller |
-| [NativeRecoveryQualification.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/NativeRecoveryQualification.h) / `.cpp` | Byte-level check that the transcribed native recovery functions are the loaded ones |
-| [TrainingCombatTools.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingCombatTools.h) / `.cpp` | Trigger controller, trigger journal, frame-advantage tracker |
-| [TrainingContactPolicies.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingContactPolicies.h) | Faultless Defence, Blocking, critical and Reduce policies |
-| [TrainingActionCatalog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingActionCatalog.h) / `.cpp` | Generated action families, transition rules and move rows |
-| [TrainingPositions.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingPositions.h) / `.cpp` | Position preset planning and validation |
-| [TrainingResources.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingResources.h) / `.cpp` | Neutral predicate, resource-policy triggers, round-start validation |
-| [TrainingHold.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingHold.h) | Pause / menu hold and frame-step credit |
-| [TrainingHitboxOverlay.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingHitboxOverlay.h) | What a box is: classification, geometry, snapshot POD |
-| [TrainingHitboxPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingHitboxPublisher.h) / `.cpp` | Seqlock for the box snapshot |
-| [TrainingHitboxOverlayBridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingHitboxOverlayBridge.h) | Snapshot to wrapper overlay commands, provider registration |
+| [TrainingTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingTypes.h) | Portable policy enums, limits, `TrainingCommandV1`, `TrainingStatusV1`, the tier ladder, ingress validation, coalescing, the pure resource planners |
+| [TrainingGameIntegration.inl](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingGameIntegration.inl) | The game-thread runtime: step gate, hooks, compose, command handlers, transactions, status publish, logs |
+| [TrainingCommandQueue.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingCommandQueue.h) / `.cpp` | Render-thread to game-thread command queue |
+| [TrainingStatusPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingStatusPublisher.h) / `.cpp` | Seqlock that carries `TrainingStatusV1` to the wrapper |
+| [TrainingStatusMessage.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingStatusMessage.h) | Status event / mode / tone enums for the HUD status line |
+| [TrainingInput.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingInput.h) / `.cpp` | Hotkey edge poll, rearm machine, final fight-mask composition |
+| [TrainingDummy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingDummy.h) / `.cpp` | Dummy posture resolution, guard decision, release gates |
+| [TrainingGuardTiming.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingGuardTiming.h) | When the dummy guards (always / after hit / until first block) |
+| [TrainingMacros.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingMacros.h) / `.cpp` | Recording and playback state machine, generated sequences, buffered reversal |
+| [TrainingRecovery.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingRecovery.h) / `.cpp` | The manual-recovery (tech) controller |
+| [NativeRecoveryQualification.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/NativeRecoveryQualification.h) / `.cpp` | Byte-level check that the transcribed native recovery functions are the loaded ones |
+| [TrainingCombatTools.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingCombatTools.h) / `.cpp` | Trigger controller, trigger journal, frame-advantage tracker |
+| [TrainingContactPolicies.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingContactPolicies.h) | Faultless Defence, Blocking, critical and Reduce policies |
+| [TrainingActionCatalog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingActionCatalog.h) / `.cpp` | Generated action families, transition rules and move rows |
+| [TrainingPositions.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingPositions.h) / `.cpp` | Position preset planning and validation |
+| [TrainingResources.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingResources.h) / `.cpp` | Neutral predicate, resource-policy triggers, round-start validation |
+| [TrainingHold.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingHold.h) | Pause / menu hold and frame-step credit |
+| [TrainingHitboxOverlay.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingHitboxOverlay.h) | What a box is: classification, geometry, snapshot POD |
+| [TrainingHitboxPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingHitboxPublisher.h) / `.cpp` | Seqlock for the box snapshot |
+| [TrainingHitboxOverlayBridge.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingHitboxOverlayBridge.h) | Snapshot to wrapper overlay commands, provider registration |
 | `generated/generate_training_action_catalog.py` | Generator for the action catalog table |
 | `tests/test_training_*.cpp` | Pure tests plus production source-text checks |
 

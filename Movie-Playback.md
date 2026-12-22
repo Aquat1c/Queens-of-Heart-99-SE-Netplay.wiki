@@ -12,9 +12,9 @@ The wrapper answers the game's MCI digital-video calls itself and plays the file
 
 | File | Role |
 |---|---|
-| [qoh99_movie_policy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_movie_policy.h), [qoh99_movie_policy.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_movie_policy.c) | pure decision and byte-encoding logic; no Windows or COM dependency |
-| [qoh99_movie.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_movie.h), [qoh99_movie.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_movie.cpp) | the MCI hooks, the DirectShow graph, the decoder registration, placement |
-| [movie_policy_tests.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/tests/movie_policy_tests.c) | tests for the policy |
+| [qoh99_movie_policy.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_movie_policy.h), [qoh99_movie_policy.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_movie_policy.c) | pure decision and byte-encoding logic; no Windows or COM dependency |
+| [qoh99_movie.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_movie.h), [qoh99_movie.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_movie.cpp) | the MCI hooks, the DirectShow graph, the decoder registration, placement |
+| [movie_policy_tests.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/tests/movie_policy_tests.c) | tests for the policy |
 
 The lossless decoder lives in the netplay tree (`game/OpeningMovieCodec.h`).
 

@@ -4,9 +4,9 @@ After a game between two human players ends, both are asked whether to play agai
 
 ## Parts
 
-- [RematchTheater.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RematchTheater.h): pure decision logic for the "theater", the native Arcade continue screen that presents the prompt. It holds the doorway predicate, the flip plan, the flipped-state invariant and the cursor rule.
-- [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp): the two prompt drivers. `netCanonicalRematchTick` and `netCanonicalRematchPostTick` run the netplay prompt. `netOfflineRematchTick` runs the offline prompt.
-- [RematchPrompt.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RematchPrompt.h): an out-of-band agreement machine (wall-clock budget, peer advertisements over the RematchChoice message, a commit through the session-event ladder). The type exists and is tested, but the driver never starts it, so nothing on this page depends on it.
+- [RematchTheater.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RematchTheater.h): pure decision logic for the "theater", the native Arcade continue screen that presents the prompt. It holds the doorway predicate, the flip plan, the flipped-state invariant and the cursor rule.
+- [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp): the two prompt drivers. `netCanonicalRematchTick` and `netCanonicalRematchPostTick` run the netplay prompt. `netOfflineRematchTick` runs the offline prompt.
+- [RematchPrompt.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RematchPrompt.h): an out-of-band agreement machine (wall-clock budget, peer advertisements over the RematchChoice message, a commit through the session-event ladder). The type exists and is tested, but the driver never starts it, so nothing on this page depends on it.
 
 ## The netplay prompt
 
@@ -127,7 +127,7 @@ The restore writes the saved values back, so a decline resumes the native exit s
 
 | File | Holds |
 |---|---|
-| [RematchTheater.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RematchTheater.h) | doorway, flip plan, invariant, cursor rule |
-| [RematchPrompt.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RematchPrompt.h) | the unused out-of-band agreement machine |
-| [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp) | the netplay and offline prompt drivers |
-| [test_rematch_theater.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_rematch_theater.cpp), [test_rematch_prompt.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_rematch_prompt.cpp) | tests |
+| [RematchTheater.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RematchTheater.h) | doorway, flip plan, invariant, cursor rule |
+| [RematchPrompt.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RematchPrompt.h) | the unused out-of-band agreement machine |
+| [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp) | the netplay and offline prompt drivers |
+| [test_rematch_theater.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_rematch_theater.cpp), [test_rematch_prompt.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_rematch_prompt.cpp) | tests |

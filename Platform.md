@@ -6,12 +6,12 @@ The platform layer is the shared code for paths, encoding, PE images, the child 
 
 | File | Holds |
 | --- | --- |
-| [WidePath.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/WidePath.h), [WidePath.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/WidePath.cpp) | UTF-8/UTF-16 conversion, path helpers, state directory policy, atomic replace, quarantine |
-| [CompatEnv.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/CompatEnv.h), [CompatEnv.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/CompatEnv.cpp) | Wine/Proton detection, child environment block |
-| [CompatPreamble.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/CompatPreamble.h), [CompatPreamble.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/CompatPreamble.cpp) | session log preamble, optional provider loading |
-| [PeImage.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/PeImage.h), [PeImage.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/PeImage.cpp) | bounded PE and import-table parsing, remote module resolution |
-| [WineSocketRepair.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/WineSocketRepair.h), [WineSocketRepair.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/WineSocketRepair.cpp) | repair of duplicated-socket protocol info |
-| [test_platform.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/platform/tests/test_platform.cpp) | fixtures for all of the above |
+| [WidePath.h](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/WidePath.h), [WidePath.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/WidePath.cpp) | UTF-8/UTF-16 conversion, path helpers, state directory policy, atomic replace, quarantine |
+| [CompatEnv.h](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/CompatEnv.h), [CompatEnv.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/CompatEnv.cpp) | Wine/Proton detection, child environment block |
+| [CompatPreamble.h](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/CompatPreamble.h), [CompatPreamble.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/CompatPreamble.cpp) | session log preamble, optional provider loading |
+| [PeImage.h](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/PeImage.h), [PeImage.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/PeImage.cpp) | bounded PE and import-table parsing, remote module resolution |
+| [WineSocketRepair.h](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/WineSocketRepair.h), [WineSocketRepair.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/WineSocketRepair.cpp) | repair of duplicated-socket protocol info |
+| [test_platform.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/platform/tests/test_platform.cpp) | fixtures for all of the above |
 
 Public headers stay light: none of them includes `<windows.h>`, except `WineSocketRepair.h`, which owns the `<winsock2.h>`-before-`<windows.h>` include order for its includers.
 

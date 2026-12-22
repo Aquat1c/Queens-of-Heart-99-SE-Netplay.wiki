@@ -13,28 +13,28 @@ Game-side glue, under `src/game/replay/`:
 
 | File | Holds |
 | --- | --- |
-| [ReplayRuntime.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/replay/ReplayRuntime.h), [ReplayRuntime.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/replay/ReplayRuntime.cpp) | The game-thread facade GameHooks calls: playback lifecycle, viewer transport, slot planning, takeover, folder playback, recorder seam, status publication to the wrapper |
-| [ReplayIpcWorker.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/replay/ReplayIpcWorker.h), [ReplayIpcWorker.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/replay/ReplayIpcWorker.cpp) | The non-simulation worker thread that owns both pipes, the SPSC rings, framing checks, reconnect budgets |
-| [ReplayTimelineSource.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/replay/ReplayTimelineSource.h), [ReplayTimelineSource.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/replay/ReplayTimelineSource.cpp) | Legacy (wire-v2) producer that drains the worker rings into the shared timeline, plus the ephemeral snapshot pool |
+| [ReplayRuntime.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/replay/ReplayRuntime.h), [ReplayRuntime.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/replay/ReplayRuntime.cpp) | The game-thread facade GameHooks calls: playback lifecycle, viewer transport, slot planning, takeover, folder playback, recorder seam, status publication to the wrapper |
+| [ReplayIpcWorker.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/replay/ReplayIpcWorker.h), [ReplayIpcWorker.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/replay/ReplayIpcWorker.cpp) | The non-simulation worker thread that owns both pipes, the SPSC rings, framing checks, reconnect budgets |
+| [ReplayTimelineSource.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/replay/ReplayTimelineSource.h), [ReplayTimelineSource.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/replay/ReplayTimelineSource.cpp) | Legacy (wire-v2) producer that drains the worker rings into the shared timeline, plus the ephemeral snapshot pool |
 
 Shared, platform-free logic, under `src/replay/` (no Windows headers, no I/O, unit-testable on any host):
 
 | File | Holds |
 | --- | --- |
-| [ReplayIpcWire.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayIpcWire.h) | The only definition of the game/caster IPC wire format, both generations |
-| [ReplayPlaybackSessionV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayPlaybackSessionV2.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayPlaybackSessionV2.cpp) | One-game playback state machine: proofs, input latch, terminal fence, typed result |
-| [ConfirmedTimeline.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ConfirmedTimeline.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ConfirmedTimeline.cpp) | V2 timeline validator and the fully prebuffered timeline buffer |
-| [ReplayRecordingCoordinator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayRecordingCoordinator.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayRecordingCoordinator.cpp) | Per-game recording segmentation: Begin, Tick, End |
-| [ReplayPublisherQueueV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayPublisherQueueV2.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayPublisherQueueV2.cpp) | V2 publication ring between the game thread and the worker |
-| [GameEpochTracker.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/GameEpochTracker.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/GameEpochTracker.cpp) | Decides when a new independently bootable game begins |
-| [ReplayTakeoverController.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayTakeoverController.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayTakeoverController.cpp) | Takeover state machine and its input branch store |
-| [ReplayNavigation.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayNavigation.h) | Seek/restart/step-back target tracking for V3 playback |
-| [ReplaySeekCache.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplaySeekCache.h) | In-process snapshot cache used to shorten a rewind |
-| [ReplayWinScreen.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayWinScreen.h) | Win screen epilogue predicates and Bye reason selection |
-| [ReplayCheckpoint.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCheckpoint.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCheckpoint.cpp) | Portable, pointer-free checkpoint codec |
-| [ReplayTimeline.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayTimeline.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayTimeline.cpp) | Legacy transport-neutral confirmed timeline buffer |
-| [ReplayPlaybackController.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayPlaybackController.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayPlaybackController.cpp) | Legacy shared pacing scheduler |
-| [ReplayRecorderQueue.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayRecorderQueue.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayRecorderQueue.cpp) | Legacy session-wide publication ring |
+| [ReplayIpcWire.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayIpcWire.h) | The only definition of the game/caster IPC wire format, both generations |
+| [ReplayPlaybackSessionV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayPlaybackSessionV2.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayPlaybackSessionV2.cpp) | One-game playback state machine: proofs, input latch, terminal fence, typed result |
+| [ConfirmedTimeline.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ConfirmedTimeline.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ConfirmedTimeline.cpp) | V2 timeline validator and the fully prebuffered timeline buffer |
+| [ReplayRecordingCoordinator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayRecordingCoordinator.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayRecordingCoordinator.cpp) | Per-game recording segmentation: Begin, Tick, End |
+| [ReplayPublisherQueueV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayPublisherQueueV2.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayPublisherQueueV2.cpp) | V2 publication ring between the game thread and the worker |
+| [GameEpochTracker.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/GameEpochTracker.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/GameEpochTracker.cpp) | Decides when a new independently bootable game begins |
+| [ReplayTakeoverController.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayTakeoverController.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayTakeoverController.cpp) | Takeover state machine and its input branch store |
+| [ReplayNavigation.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayNavigation.h) | Seek/restart/step-back target tracking for V3 playback |
+| [ReplaySeekCache.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplaySeekCache.h) | In-process snapshot cache used to shorten a rewind |
+| [ReplayWinScreen.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayWinScreen.h) | Win screen epilogue predicates and Bye reason selection |
+| [ReplayCheckpoint.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCheckpoint.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCheckpoint.cpp) | Portable, pointer-free checkpoint codec |
+| [ReplayTimeline.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayTimeline.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayTimeline.cpp) | Legacy transport-neutral confirmed timeline buffer |
+| [ReplayPlaybackController.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayPlaybackController.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayPlaybackController.cpp) | Legacy shared pacing scheduler |
+| [ReplayRecorderQueue.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayRecorderQueue.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayRecorderQueue.cpp) | Legacy session-wide publication ring |
 
 Tests sit next to each group in `tests/`.
 
@@ -108,7 +108,7 @@ Ring and buffer sizes: frame prefetch 2048, event prefetch 256, control 16, seek
 
 ## IPC wire protocol
 
-[ReplayIpcWire.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayIpcWire.h) is the single definition. It lives in the `qoh99_replay` library that both the DLL and the caster link, and it is header-only. Both ends use the same encoder and decoder so they cannot drift.
+[ReplayIpcWire.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayIpcWire.h) is the single definition. It lives in the `qoh99_replay` library that both the DLL and the caster link, and it is header-only. Both ends use the same encoder and decoder so they cannot drift.
 
 Trust model for both generations: decoders check magic, then the header CRC (which authenticates every other header field), then version, channel, type and the payload bound, with checked arithmetic, and leave the output untouched on any failure. Generation, nonce and sequence are per-peer policy and are checked by each side for its own launch and direction. A frame whose channel byte disagrees with its type is refused.
 

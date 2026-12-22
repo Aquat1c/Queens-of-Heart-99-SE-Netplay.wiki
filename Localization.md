@@ -6,8 +6,8 @@ Everything the mod draws, the caster menus and the in-game overlay, uses one lan
 
 | File | Holds |
 | --- | --- |
-| [Tr.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/i18n/Tr.h), [Tr.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/i18n/Tr.cpp) | the language state and the lookup functions |
-| [TrTableJa.inc](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/i18n/TrTableJa.inc) | the generated Japanese table, do not edit by hand |
+| [Tr.h](https://github.com/Aquat1c/qohcaster/blob/main/src/i18n/Tr.h), [Tr.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/i18n/Tr.cpp) | the language state and the lookup functions |
+| [TrTableJa.inc](https://github.com/Aquat1c/qohcaster/blob/main/src/i18n/TrTableJa.inc) | the generated Japanese table, do not edit by hand |
 | `tools/make_translation_table.py` | generates the table from a JSON list of `{"en", "ja"}` pairs |
 
 The caster and the overlay are separate binaries that share no symbol, so the i18n unit is compiled into both.

@@ -13,25 +13,25 @@ Shared core, linked into both the caster and the injected DLL (no I/O, no Window
 
 | File | Holds |
 | --- | --- |
-| [ReplayTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayTypes.h) | The single definition of the on-disk contract: magic, versions, chunk kinds, limits, every decoded record model, parse statuses |
-| [ReplayCodec.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCodec.h), [ReplayCodec.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCodec.cpp) | Byte primitives, text rules, V1 encoders and decoders, model validators |
-| [ReplayCodecV2.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCodecV2.cpp) | V2 encoders, decoders and validators |
-| [ReplayIntegrity.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayIntegrity.h), [ReplayIntegrity.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayIntegrity.cpp) | CRC32C, SHA-256, rolling digests, canonical game digest |
-| [ReplayCompatibilityIdentityV3.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCompatibilityIdentityV3.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplayCompatibilityIdentityV3.cpp) | The RCI3 identity envelope and the recorded-versus-local comparison |
-| [ReplaySimulationContractV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplaySimulationContractV2.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/ReplaySimulationContractV2.cpp) | Schema identifiers and the contract builder |
-| [CharacterCatalog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/CharacterCatalog.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/CharacterCatalog.cpp) | Roster catalog |
-| [StageCatalog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/StageCatalog.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/replay/StageCatalog.cpp) | Stage catalog |
+| [ReplayTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayTypes.h) | The single definition of the on-disk contract: magic, versions, chunk kinds, limits, every decoded record model, parse statuses |
+| [ReplayCodec.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCodec.h), [ReplayCodec.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCodec.cpp) | Byte primitives, text rules, V1 encoders and decoders, model validators |
+| [ReplayCodecV2.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCodecV2.cpp) | V2 encoders, decoders and validators |
+| [ReplayIntegrity.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayIntegrity.h), [ReplayIntegrity.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayIntegrity.cpp) | CRC32C, SHA-256, rolling digests, canonical game digest |
+| [ReplayCompatibilityIdentityV3.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCompatibilityIdentityV3.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplayCompatibilityIdentityV3.cpp) | The RCI3 identity envelope and the recorded-versus-local comparison |
+| [ReplaySimulationContractV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplaySimulationContractV2.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/ReplaySimulationContractV2.cpp) | Schema identifiers and the contract builder |
+| [CharacterCatalog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/CharacterCatalog.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/CharacterCatalog.cpp) | Roster catalog |
+| [StageCatalog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/StageCatalog.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/replay/StageCatalog.cpp) | Stage catalog |
 
 Caster-side file handling:
 
 | File | Holds |
 | --- | --- |
-| [ReplayParser.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayParser.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayParser.cpp) | Byte sources, file identity, text sanitizer, path gate, V1 streaming walk and parse modes |
-| [ReplayParserV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayParserV2.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayParserV2.cpp) | V2 strict reader and file classification |
-| [ReplayWriter.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayWriter.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayWriter.cpp) | File sinks, filename policy, V1 writer |
-| [ReplayWriterV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayWriterV2.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayWriterV2.cpp) | V2 one-game writer |
-| [ReplayRecovery.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecovery.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecovery.cpp) | V1 recovery |
-| [ReplayRecoveryV2.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecoveryV2.h), [.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/replay/ReplayRecoveryV2.cpp) | V2 recovery and the footer-complete rename action |
+| [ReplayParser.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayParser.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayParser.cpp) | Byte sources, file identity, text sanitizer, path gate, V1 streaming walk and parse modes |
+| [ReplayParserV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayParserV2.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayParserV2.cpp) | V2 strict reader and file classification |
+| [ReplayWriter.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayWriter.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayWriter.cpp) | File sinks, filename policy, V1 writer |
+| [ReplayWriterV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayWriterV2.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayWriterV2.cpp) | V2 one-game writer |
+| [ReplayRecovery.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecovery.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecovery.cpp) | V1 recovery |
+| [ReplayRecoveryV2.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecoveryV2.h), [.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/replay/ReplayRecoveryV2.cpp) | V2 recovery and the footer-complete rename action |
 
 Tests: `src/replay/tests/` (`test_replay_codec.cpp`, `test_replay_v2_contract.cpp`, `test_replay_compatibility_identity_v3.cpp`, `test_replay_simulation_contract_v2.cpp`, `test_character_catalog.cpp`, `test_replay_main.cpp`) and `src/client/replay/tests/` (`ReplayTestFixtures.h`, `test_replay_parser.cpp`, `test_replay_writer_recovery.cpp`, `test_replay_storage_v2.cpp`, `test_replay_fuzz.cpp`).
 

@@ -1,6 +1,6 @@
 # In-game HUD
 
-The runtime publishes session state to the wrapper's overlay: nicknames, score, ping, the viewer's distance from live, the rematch markers and the terminal banner. The provider is in [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp); the drawing is in the wrapper.
+The runtime publishes session state to the wrapper's overlay: nicknames, score, ping, the viewer's distance from live, the rematch markers and the terminal banner. The provider is in [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp); the drawing is in the wrapper.
 
 ## The provider
 

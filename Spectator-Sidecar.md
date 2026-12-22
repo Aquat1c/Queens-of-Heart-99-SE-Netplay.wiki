@@ -53,7 +53,7 @@ The game writes into a bounded preallocated ring and never blocks on the sidecar
 
 ### Frame layout
 
-The constants mirror the producer's framing in [SpectatorPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorPublisher.h). They are mirrored, not included, so the sidecar header stays free of game-side dependencies. Both sides must stay identical. Both use the same CRC-32C implementation.
+The constants mirror the producer's framing in [SpectatorPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorPublisher.h). They are mirrored, not included, so the sidecar header stays free of game-side dependencies. Both sides must stay identical. Both use the same CRC-32C implementation.
 
 | Offset | Field |
 | --- | --- |
@@ -446,7 +446,7 @@ A joining player's caster runs a default-off collector (`clientPrivateRoot`, sta
 
 ## Process-wide facade
 
-[Main.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/Main.cpp) uses free functions that wrap the single sidecar under one mutex: start, status snapshot, request seal, stop, retain after game, the host controls (policy, approve, kick, revoke), `sidecarNoteAdmittedViewer`, the client-root calls and the topology selections.
+[Main.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/Main.cpp) uses free functions that wrap the single sidecar under one mutex: start, status snapshot, request seal, stop, retain after game, the host controls (policy, approve, kick, revoke), `sidecarNoteAdmittedViewer`, the client-root calls and the topology selections.
 
 ## Known coverage gaps
 
@@ -455,7 +455,7 @@ A joining player's caster runs a default-off collector (`clientPrivateRoot`, sta
 
 ## Files
 
-- [SpectatorSidecar.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorSidecar.h): configuration, status types, the two seams, the service class, the facade.
-- [SpectatorSidecar.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/SpectatorSidecar.cpp): frame decoding, the service, the UDP transport (AutoPunch, relay source lease, control bridge), the pipe channel, the worker and facade.
-- [test_spectator_sidecar.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/spectator/tests/test_spectator_sidecar.cpp): deterministic regressions for the invariants, admission, framing, relay lease and socket ownership.
-- [SpectatorPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/spectator/SpectatorPublisher.h): the game-side producer of the publication frames.
+- [SpectatorSidecar.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorSidecar.h): configuration, status types, the two seams, the service class, the facade.
+- [SpectatorSidecar.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/SpectatorSidecar.cpp): frame decoding, the service, the UDP transport (AutoPunch, relay source lease, control bridge), the pipe channel, the worker and facade.
+- [test_spectator_sidecar.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/spectator/tests/test_spectator_sidecar.cpp): deterministic regressions for the invariants, admission, framing, relay lease and socket ownership.
+- [SpectatorPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/spectator/SpectatorPublisher.h): the game-side producer of the publication frames.

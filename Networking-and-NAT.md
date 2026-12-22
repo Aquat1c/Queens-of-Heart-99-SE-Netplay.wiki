@@ -4,7 +4,7 @@ This page covers the transport under a netplay session: sockets and name resolut
 
 ## Sockets
 
-[Sockets.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Sockets.h) wraps Winsock. The caster uses blocking calls with timeouts; the in-game DLL polls non-blocking each frame.
+[Sockets.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Sockets.h) wraps Winsock. The caster uses blocking calls with timeouts; the in-game DLL polls non-blocking each frame.
 
 - `UdpSock`: a bound, non-blocking datagram socket with a select-based wait. It can adopt an existing socket handle (for example one handed over with `WSADuplicateSocket`) and can release ownership without closing, which is how a proved route outlives the object that established it.
 - `TcpConn`: a connected stream that frames messages as `[u16 totalLen][header+body]`.
@@ -21,9 +21,9 @@ Rules and traps:
 - `TcpConn::sendMsg` gives up after about 5 s of `WSAEWOULDBLOCK`; a wedged peer is an error, not a hang.
 - `TcpConn::recvMsgEx` returns distinct outcomes (Msg, Timeout, Closed, Corrupt, Error). A timeout of 0 still polls the socket once, so it works as a pump operation. The legacy `recvMsg` maps Msg and Timeout to true (Timeout leaves the type as `MSG_NONE`) and the rest to false.
 - `TcpConn::closeGraceful` shuts down the send side, drains the peer's remaining data for a bounded time, then closes. A bare close answers in-flight peer frames with RST, which destroys the peer's unread data, including a final error text. Use it after any deliberate final send.
-- `nowUs` converts QPC ticks with a quotient and remainder split ([MonotonicTime.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/MonotonicTime.h)). The naive `ticks * 1000000 / freq` overflows 64 bits at ordinary uptimes on a 10 MHz counter.
+- `nowUs` converts QPC ticks with a quotient and remainder split ([MonotonicTime.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/MonotonicTime.h)). The naive `ticks * 1000000 / freq` overflows 64 bits at ordinary uptimes on a 10 MHz counter.
 - The local-address enumerator probes the default-route interface first (a non-sending UDP `connect` to 8.8.8.8:53 plus `getsockname`) and places it ahead of operational unicast IPv4 addresses from `GetAdaptersAddresses` (deduplicated, loopback included) so a real LAN address beats virtual Docker/WSL/Hyper-V/VPN adapters. `localIpv4RankBE` ranks unusable addresses 0, VPN overlays and CGNAT (25/8, 26/8, 100.64/10) 1, public 2, and RFC1918 LAN 3.
-- Public IP discovery ([PublicIp.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/PublicIp.cpp)) tries RFC 5389 STUN Binding requests ([Stun.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Stun.h)) across four servers (`stun.l.google.com:19302`, `stun1.l.google.com:19302`, `stun.cloudflare.com:3478`, `stun.stunprotocol.org:3478`) with a 1.4 s total deadline before falling back to HTTPS lookups via `wininet.dll`, so discovery works directly over UDP without system HTTP proxies or WinInet TLS.
+- Public IP discovery ([PublicIp.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/PublicIp.cpp)) tries RFC 5389 STUN Binding requests ([Stun.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Stun.h)) across four servers (`stun.l.google.com:19302`, `stun1.l.google.com:19302`, `stun.cloudflare.com:3478`, `stun.stunprotocol.org:3478`) with a 1.4 s total deadline before falling back to HTTPS lookups via `wininet.dll`, so discovery works directly over UDP without system HTTP proxies or WinInet TLS.
 
 ### Name resolution
 
@@ -42,7 +42,7 @@ The stack is IPv4-only at the protocol layer, not only at the parser: `Endpoint`
 
 ## The control link
 
-The pre-game handshake (version, identity, tuning, route candidates, route commit, runtime barriers) talks to a [ControlLink](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/ControlLink.h), not to a transport. Two implementations exist:
+The pre-game handshake (version, identity, tuning, route candidates, route commit, runtime barriers) talks to a [ControlLink](https://github.com/Aquat1c/qohcaster/blob/main/src/net/ControlLink.h), not to a transport. Two implementations exist:
 
 - `TcpControlLink`: a non-owning pass-through over an existing `TcpConn`. The caster uses it for the handshake that runs through the traffic relay's pairing connection.
 - `UdpControlLink`: the same messages over a UDP socket, ordered and retransmitted by the reliable channel, reachable through hole punching. Direct hosting and joining use it.
@@ -115,7 +115,7 @@ The lookup is the important one: the relay answers both parties to a lookup, so 
 
 ## The reliable channel
 
-[Reliable.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Reliable.h) is a Go-Back-N sequenced channel over datagrams.
+[Reliable.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Reliable.h) is a Go-Back-N sequenced channel over datagrams.
 
 - The sender buffers unacknowledged messages and retransmits all of them, in order, every 50 ms.
 - The receiver accepts only the next in-order sequence and acknowledges its latest in-order sequence. A duplicate or a gap re-triggers the same acknowledgement.
@@ -125,7 +125,7 @@ The lookup is the important one: the relay answers both parties to a lookup, so 
 
 ## Route candidates
 
-[RouteCandidates.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RouteCandidates.h) classifies IPv4 addresses and validates the bounded candidate set each side advertises on the control channel. All addresses and ports in a candidate are in network byte order.
+[RouteCandidates.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RouteCandidates.h) classifies IPv4 addresses and validates the bounded candidate set each side advertises on the control channel. All addresses and ports in a candidate are in network byte order.
 
 Classification:
 
@@ -151,7 +151,7 @@ Probes are sent only to accepted candidates.
 
 ### Labels and selection
 
-[RouteSelection.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RouteSelection.h) adds a finer label to the binary wire route kind: LanDirect, PublicDirect, PublicDirectPossibleHairpin, Relay. A public-direct candidate reached from the same observed public address as this peer is a possible NAT hairpin and is labelled as such, never as LAN.
+[RouteSelection.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RouteSelection.h) adds a finer label to the binary wire route kind: LanDirect, PublicDirect, PublicDirectPossibleHairpin, Relay. A public-direct candidate reached from the same observed public address as this peer is a possible NAT hairpin and is labelled as such, never as LAN.
 
 Selection among validated direct candidates:
 
@@ -163,13 +163,13 @@ Selection among validated direct candidates:
 
 Both peers must confirm the same session id and route kind before socket handoff. A stale or mismatched commit fails closed.
 
-[RelayRoute.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayRoute.h) holds the direct-first commit policy. Probes may run for both routes, but exactly one route is committed and it never migrates under the running match. Direct wins the update in which both become usable. The relay may be chosen only after the direct grace of 1500 ms; the overall deadline is 12000 ms. Once the relay is committed a later direct packet cannot retarget the session. A forced-relay mode skips the direct probe.
+[RelayRoute.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayRoute.h) holds the direct-first commit policy. Probes may run for both routes, but exactly one route is committed and it never migrates under the running match. Direct wins the update in which both become usable. The relay may be chosen only after the direct grace of 1500 ms; the overall deadline is 12000 ms. Once the relay is committed a later direct packet cannot retarget the session. A forced-relay mode skips the direct probe.
 
 ## Route sampling and ping measurement
 
 Tuning and the HUD use the selected route's own UDP round trip, measured in microseconds and corrected for responder dwell. A tick-quantised round trip can only express multiples of the system tick (about 15.6 ms), which made a sub-millisecond LAN alternate between 0 and 47 ms.
 
-[RouteRttEstimator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RouteRttEstimator.h) is the estimator. It does no I/O; the caller supplies monotonic timestamps and the echoed reply fields.
+[RouteRttEstimator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RouteRttEstimator.h) is the estimator. It does no I/O; the caller supplies monotonic timestamps and the echoed reply fields.
 
 - Each probe carries a unique nonzero sequence and an opaque monotonic send stamp that the peer echoes.
 - A reply whose echoed stamp does not match the probe is rejected as stale.
@@ -182,7 +182,7 @@ Tuning and the HUD use the selected route's own UDP round trip, measured in micr
 
 Local-stall rejection: the receive stamp is taken when our service loop gets to the datagram, not when it arrived. If our own loop was late, the elapsed time is partly ours. The caller calls `onServiceTick` once per loop iteration before draining the socket; when the gap since the previous tick exceeds the configured threshold, replies processed in that iteration are discarded as samples. The probe still resolves and is not charged as a loss. The rule keys on how late our loop was, never on how large the sample is, so a real latency increase is still measured. p95 alone cannot cover this case because a stall produces many consecutive bad samples. The threshold is configuration, survives `reset`, and is off (zero) by default.
 
-[RollingWindowStats.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RollingWindowStats.h) is the bounded window behind it: a fixed inline ring with count, minimum, maximum, mean, nearest-rank percentiles (p50, p90, p95, p99), standard deviation, and median absolute deviation as the robust jitter measure. The policy reads p95, so a single large outlier is visible in the maximum but does not become permanent delay, and a single optimistic zero cannot erase a sustained high tail. `newest()` is what a live display shows while the windowed statistics feed policy.
+[RollingWindowStats.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RollingWindowStats.h) is the bounded window behind it: a fixed inline ring with count, minimum, maximum, mean, nearest-rank percentiles (p50, p90, p95, p99), standard deviation, and median absolute deviation as the robust jitter measure. The policy reads p95, so a single large outlier is visible in the maximum but does not become permanent delay, and a single optimistic zero cannot erase a sustained high tail. `newest()` is what a live display shows while the windowed statistics feed policy.
 
 The probe messages are `RouteProbe` and `RouteProbeAck` on the player link ([Wire protocol](Wire-Protocol)). They are handled by the socket pump, not by the link core.
 
@@ -190,7 +190,7 @@ The probe messages are `RouteProbe` and `RouteProbeAck` on the player link ([Wir
 
 Two peers behind NATs know only their own private endpoints. A third party that sees both public mappings tells each side about the other, both send probes outward at the same time, the first probe opens the local NAT's return path and the peer's probe arrives through it. After that the two talk directly.
 
-The project uses the public Autopunch relay for this (a lightweight UDP rendezvous protocol). Its host name and port are constants in [Autopunch.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Autopunch.h). It is hard-coded on purpose: a configurable default that points at a placeholder is a traversal helper that is off. It never carries game traffic. It complements the project's own [relay](Relay): this one gets a direct route established, the project relay carries the match when no direct route exists.
+The project uses the public Autopunch relay for this (a lightweight UDP rendezvous protocol). Its host name and port are constants in [Autopunch.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Autopunch.h). It is hard-coded on purpose: a configurable default that points at a placeholder is a traversal helper that is off. It never carries game traffic. It complements the project's own [relay](Relay): this one gets a direct route established, the project relay carries the match when no direct route exists.
 
 ### Protocol
 
@@ -212,7 +212,7 @@ Byte-order trap: `encodeLookup`, `encodeRegister` and `AutopunchSession::setTarg
 
 ### The one-peer session
 
-[AutopunchSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/AutopunchSession.h) drives the protocol on a caller-owned socket with a caller-supplied clock.
+[AutopunchSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/AutopunchSession.h) drives the protocol on a caller-owned socket with a caller-supplied clock.
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -235,7 +235,7 @@ Byte-order trap: `encodeLookup`, `encodeRegister` and `AutopunchSession::setTarg
 
 ### The source-side peer set
 
-A spectator source receives a mapping for every viewer that asks about it, so it needs many punch windows at once. [AutopunchPeerSet.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/AutopunchPeerSet.h) holds that state. It owns only traversal state; spectator authentication still decides admission.
+A spectator source receives a mapping for every viewer that asks about it, so it needs many punch windows at once. [AutopunchPeerSet.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/AutopunchPeerSet.h) holds that state. It owns only traversal state; spectator authentication still decides admission.
 
 - Limits: 32 peers, 4 endpoints per public IPv4, 15000 ms peer lifetime. They match the source's default viewer capacity and are transport limits, not admission limits.
 - The source also asks. A caster machine registers twice from one public IPv4 (the player control socket and the spectator sidecar socket), and the relay's notification can reach the wrong socket. So the source sends its own lookup from the sidecar socket for each viewer its control channel told it about (`addLookupTarget`, up to 32 lookups, 10000 ms window per viewer). The answer comes back to that socket and the relay notifies the viewer at the same time. The viewer's spectator port travels in the client intent for this purpose.
@@ -247,7 +247,7 @@ A spectator source receives a mapping for every viewer that asks about it, so it
 
 ## Port mapping
 
-Direct hosts run [PortMapper.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/PortMapper.h) for both the host control port (exact port required) and the spectator source port (alternate external port allowed on conflict).
+Direct hosts run [PortMapper.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/PortMapper.h) for both the host control port (exact port required) and the spectator source port (alternate external port allowed on conflict).
 
 It tries three protocols in order:
 
@@ -270,7 +270,7 @@ The `wire` namespace is pure (encode and parse only) and unit-tested without a n
 
 ## Secure randomness
 
-[SecureRandom.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/SecureRandom.h) is the one randomness source for control-plane identity (room ids, nonces, viewer identities). The provider chain, in order:
+[SecureRandom.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/SecureRandom.h) is the one randomness source for control-plane identity (room ids, nonces, viewer identities). The provider chain, in order:
 
 1. `BCryptGenRandom` with the system-preferred RNG
 2. `RtlGenRandom`
@@ -309,13 +309,13 @@ qoh99://spectate/2?s=<session>&cp=<control-port>
 
 | File | Holds |
 |---|---|
-| [Sockets.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Sockets.h), [Sockets.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Sockets.cpp) | socket wrappers, name resolution, clock |
-| [ControlLink.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/ControlLink.h), [ControlLink.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/ControlLink.cpp) | control link, listener, dial |
-| [Reliable.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Reliable.h), [Reliable.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Reliable.cpp) | Go-Back-N channel |
-| [RouteCandidates.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RouteCandidates.h) | address classes, candidate sets, intent values, spectate URI |
-| [RouteSelection.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RouteSelection.h), [RelayRoute.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayRoute.h) | labels, selection, commit policy |
-| [RouteRttEstimator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RouteRttEstimator.h), [RollingWindowStats.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RollingWindowStats.h), [MonotonicTime.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/MonotonicTime.h) | route sampling |
-| [Autopunch.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Autopunch.h), [AutopunchSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/AutopunchSession.h), [AutopunchPeerSet.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/AutopunchPeerSet.h) | hole punching |
-| [PortMapper.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/PortMapper.h), [PortMapper.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/PortMapper.cpp) | NAT-PMP and UPnP |
-| [SecureRandom.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/SecureRandom.h), [SecureRandom.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/SecureRandom.cpp) | randomness |
-| [net/tests](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/tree/main/src/net/tests) | addressing, autopunch, control link, port mapper tests |
+| [Sockets.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Sockets.h), [Sockets.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Sockets.cpp) | socket wrappers, name resolution, clock |
+| [ControlLink.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/ControlLink.h), [ControlLink.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/ControlLink.cpp) | control link, listener, dial |
+| [Reliable.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Reliable.h), [Reliable.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Reliable.cpp) | Go-Back-N channel |
+| [RouteCandidates.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RouteCandidates.h) | address classes, candidate sets, intent values, spectate URI |
+| [RouteSelection.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RouteSelection.h), [RelayRoute.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayRoute.h) | labels, selection, commit policy |
+| [RouteRttEstimator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RouteRttEstimator.h), [RollingWindowStats.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RollingWindowStats.h), [MonotonicTime.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/MonotonicTime.h) | route sampling |
+| [Autopunch.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Autopunch.h), [AutopunchSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/AutopunchSession.h), [AutopunchPeerSet.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/AutopunchPeerSet.h) | hole punching |
+| [PortMapper.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/PortMapper.h), [PortMapper.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/PortMapper.cpp) | NAT-PMP and UPnP |
+| [SecureRandom.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/SecureRandom.h), [SecureRandom.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/SecureRandom.cpp) | randomness |
+| [net/tests](https://github.com/Aquat1c/qohcaster/tree/main/src/net/tests) | addressing, autopunch, control link, port mapper tests |

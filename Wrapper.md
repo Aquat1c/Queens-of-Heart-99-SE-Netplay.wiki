@@ -8,17 +8,17 @@ The overlay, menus and HUD are on [Menus and overlay](Menus-and-Overlay). The op
 
 | File | Role |
 |---|---|
-| [ddraw.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/ddraw.c) | DirectDraw objects, frame-commit detection, pacing, window and display modes, hotkeys, startup patches, exports |
-| [ddraw.def](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/ddraw.def) | the export table |
-| [surface_ops.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/surface_ops.h), [surface_ops.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/surface_ops.c) | pure surface geometry, pixel copies, format identity, the frame-commit classifier, the letterbox rule |
-| [surface_gdi_bridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/surface_gdi_bridge.h), [surface_gdi_bridge.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/surface_gdi_bridge.c) | `GetDC`/`ReleaseDC` on an emulated surface |
-| [qoh99_presentation_policy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_presentation_policy.h) | presentation mode, renderer backend and historical-render policy; pure |
-| [render_dx9_imgui.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/render_dx9_imgui.h), [render_dx9_imgui.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/render_dx9_imgui.cpp) | the D3D9 presenter, device lifecycle, and the whole overlay |
-| [ddraw_log.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/ddraw_log.h), [ddraw_log.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/ddraw_log.cpp) | the wrapper log |
-| [ddraw_pe.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/ddraw_pe.h), [ddraw_pe_shim.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/ddraw_pe_shim.cpp) | C entry points and a rollback transaction over the shared PE/IAT parser |
-| [qoh99_instrument.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_instrument.h), [qoh99_instrument.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_instrument.c), [qoh99_instrument_policy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_instrument_policy.h) | opt-in memory-diff instrumentation |
-| [input_display_layout.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/input_display_layout.h) | input viewer geometry; pure |
-| [tests](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/tree/main/ddraw_wrapper/tests) | host tests for the pure parts, plus two script tests that slice production source |
+| [ddraw.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/ddraw.c) | DirectDraw objects, frame-commit detection, pacing, window and display modes, hotkeys, startup patches, exports |
+| [ddraw.def](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/ddraw.def) | the export table |
+| [surface_ops.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/surface_ops.h), [surface_ops.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/surface_ops.c) | pure surface geometry, pixel copies, format identity, the frame-commit classifier, the letterbox rule |
+| [surface_gdi_bridge.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/surface_gdi_bridge.h), [surface_gdi_bridge.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/surface_gdi_bridge.c) | `GetDC`/`ReleaseDC` on an emulated surface |
+| [qoh99_presentation_policy.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_presentation_policy.h) | presentation mode, renderer backend and historical-render policy; pure |
+| [render_dx9_imgui.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/render_dx9_imgui.h), [render_dx9_imgui.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/render_dx9_imgui.cpp) | the D3D9 presenter, device lifecycle, and the whole overlay |
+| [ddraw_log.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/ddraw_log.h), [ddraw_log.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/ddraw_log.cpp) | the wrapper log |
+| [ddraw_pe.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/ddraw_pe.h), [ddraw_pe_shim.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/ddraw_pe_shim.cpp) | C entry points and a rollback transaction over the shared PE/IAT parser |
+| [qoh99_instrument.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_instrument.h), [qoh99_instrument.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_instrument.c), [qoh99_instrument_policy.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_instrument_policy.h) | opt-in memory-diff instrumentation |
+| [input_display_layout.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/input_display_layout.h) | input viewer geometry; pure |
+| [tests](https://github.com/Aquat1c/qohcaster/tree/main/ddraw_wrapper/tests) | host tests for the pure parts, plus two script tests that slice production source |
 
 ## What the game calls
 
@@ -99,7 +99,7 @@ The wrapper recognises that copy, treats its source as the completed frame, pres
 
 This copy is the only game-frame boundary. Rollback and instrumentation state advance only there. Rendering can happen for other reasons (paint, resize, fills, lock and unlock), and none of those is a frame.
 
-`ddw_is_qoh99_frame_commit` in [surface_ops.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/surface_ops.c) is the classifier:
+`ddw_is_qoh99_frame_commit` in [surface_ops.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/surface_ops.c) is the classifier:
 
 - The source must be a full-surface read of the 320x240 back buffer and the target must be the primary. Sprite and UI drawing goes into the offscreen back buffer. The KO zoom magnifies a sub-rectangle. Neither presents a whole source to the primary.
 - The destination may be any size at or above 1:1. The game recomputes its destination from the window's client area on every present, so the destination is whatever size the window is. A classifier that requires a fixed destination size stops detecting commits when the window is resized: nothing publishes and the picture freezes while the simulation runs on.
@@ -117,7 +117,7 @@ Frame pacing runs at the last boundary before the present, not at dispatch admis
 
 ## Presentation dispositions
 
-The netplay DLL scopes a presentation disposition around a native tick. The policy is in [qoh99_presentation_policy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_presentation_policy.h).
+The netplay DLL scopes a presentation disposition around a native tick. The policy is in [qoh99_presentation_policy.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_presentation_policy.h).
 
 | Disposition | Meaning |
 |---|---|
@@ -184,7 +184,7 @@ Rate limit: the ceiling is twice the configured frame limit (half a frame interv
 
 `present_frame` stands down while the opening movie is running. DirectShow owns the picture from a child window.
 
-Placement uses one rule, `ddw_letterbox` in [surface_ops.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/surface_ops.c): as large as fits, centred, black bars for the remainder. The game's frames and the opening movie both use it.
+Placement uses one rule, `ddw_letterbox` in [surface_ops.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/surface_ops.c): as large as fits, centred, black bars for the remainder. The game's frames and the opening movie both use it.
 
 The accelerated path is tried first. It is independent of overlay visibility and source format; the D3D9 presenter accepts 8-bit indexed and RGB565 frames. Lifecycle work is only requested from the present; the window message path performs it.
 
@@ -198,7 +198,7 @@ A successful publish stores the last-published-frame snapshot.
 
 ## The D3D9 presenter
 
-All of this is in [render_dx9_imgui.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/render_dx9_imgui.cpp).
+All of this is in [render_dx9_imgui.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/render_dx9_imgui.cpp).
 
 ### Device lifecycle
 
@@ -434,7 +434,7 @@ The renderer logs every failure and fallback at the normal level and routine per
 
 ## Instrumentation
 
-[qoh99_instrument.c](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/qoh99_instrument.c) diffs tracked memory regions across frames to produce a verified list of regions that change, for savestate work. It is off unless `QOH99_DDRAW_INSTRUMENT` is exactly `1`. When off it creates no log and scans no memory.
+[qoh99_instrument.c](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/qoh99_instrument.c) diffs tracked memory regions across frames to produce a verified list of regions that change, for savestate work. It is off unless `QOH99_DDRAW_INSTRUMENT` is exactly `1`. When off it creates no log and scans no memory.
 
 - It is called once per game frame, at the frame-commit boundary.
 - It tracks the two physical match-state blocks and a window at each fighter pointer. A changed fighter pointer starts a new baseline.

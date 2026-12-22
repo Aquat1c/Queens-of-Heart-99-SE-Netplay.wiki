@@ -1,6 +1,6 @@
 # Menus and overlay
 
-This page covers everything the wrapper draws on top of the game: the netplay HUD, the input viewer, the replay transport readout, the training status lines, the hitbox overlay, the two training menus, and the palette editor. All of it lives in [render_dx9_imgui.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/render_dx9_imgui.cpp), with the ABI in [render_dx9_imgui.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/render_dx9_imgui.h).
+This page covers everything the wrapper draws on top of the game: the netplay HUD, the input viewer, the replay transport readout, the training status lines, the hitbox overlay, the two training menus, and the palette editor. All of it lives in [render_dx9_imgui.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/render_dx9_imgui.cpp), with the ABI in [render_dx9_imgui.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/render_dx9_imgui.h).
 
 The device, the frame boundary and the window are on [Wrapper](Wrapper).
 
@@ -113,7 +113,7 @@ Training shows exactly one lane: the one the local human is driving. During a ma
 
 ### Geometry
 
-All placement arithmetic is in [input_display_layout.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/input_display_layout.h), which has no ImGui or Windows dependency and has tests.
+All placement arithmetic is in [input_display_layout.h](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/input_display_layout.h), which has no ImGui or Windows dependency and has tests.
 
 - The band is exactly 14 cells tall with no slack. A cell is 15 units in the virtual 640x480 space. The duration column is 30 units. A row has at most 5 glyph columns.
 - Top to bottom: the live box (one cell), a gap, the history box. The live row and history row 0 are the same input by contract, so they are separated by a gap, not only styled differently.

@@ -6,17 +6,17 @@ The caster (`qoh99caster.exe`) is the launcher. It shows the menus, keeps the se
 
 | File | Holds |
 | --- | --- |
-| [Main.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/Main.cpp) | settings, menus, CLI verbs, host/join/spectate/offline/replay flows, Controls page, game-config editors, replay browser |
-| [Launcher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/Launcher.h), [Launcher.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/Launcher.cpp) | process creation, injection, IPC handover, phase deadlines |
-| [ConsoleUi.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/ConsoleUi.h), [ConsoleUi.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/ConsoleUi.cpp) | console menus, prompts, modals, ini helpers |
-| [SdlUi.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/SdlUi.h), [SdlUi.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/SdlUi.cpp) | optional windowed SDL3 frontend and its pure page/navigation/text model |
-| [RawInputCapture.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/RawInputCapture.h), [RawInputCapture.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/RawInputCapture.cpp) | physical keyboard capture for rebinding |
-| [SessionLogArchive.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/SessionLogArchive.h), [SessionLogArchive.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/SessionLogArchive.cpp) | writer leases, session ZIP archive, retention |
-| [AntivirusPreflight.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/AntivirusPreflight.h), [AntivirusPreflight.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/AntivirusPreflight.cpp) | detection of quarantined package files |
-| [PublicIp.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/PublicIp.h), [PublicIp.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/PublicIp.cpp) | advisory public IPv4 lookup |
-| [WaveGain.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/WaveGain.h) | loudness normalisation for the join notification sound |
-| [FCommandText.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/FCommandText.h) | CRLF canonicalisation for `FCommand.txt` |
-| [BuildIdentity.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/BuildIdentity.h), [BuildIdentity.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/client/BuildIdentity.cpp) | executable and package identity, see [Content and compatibility](Content-and-Compatibility) |
+| [Main.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/Main.cpp) | settings, menus, CLI verbs, host/join/spectate/offline/replay flows, Controls page, game-config editors, replay browser |
+| [Launcher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/Launcher.h), [Launcher.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/Launcher.cpp) | process creation, injection, IPC handover, phase deadlines |
+| [ConsoleUi.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/ConsoleUi.h), [ConsoleUi.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/ConsoleUi.cpp) | console menus, prompts, modals, ini helpers |
+| [SdlUi.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/SdlUi.h), [SdlUi.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/SdlUi.cpp) | optional windowed SDL3 frontend and its pure page/navigation/text model |
+| [RawInputCapture.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/RawInputCapture.h), [RawInputCapture.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/RawInputCapture.cpp) | physical keyboard capture for rebinding |
+| [SessionLogArchive.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/SessionLogArchive.h), [SessionLogArchive.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/SessionLogArchive.cpp) | writer leases, session ZIP archive, retention |
+| [AntivirusPreflight.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/AntivirusPreflight.h), [AntivirusPreflight.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/AntivirusPreflight.cpp) | detection of quarantined package files |
+| [PublicIp.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/PublicIp.h), [PublicIp.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/PublicIp.cpp) | advisory public IPv4 lookup |
+| [WaveGain.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/WaveGain.h) | loudness normalisation for the join notification sound |
+| [FCommandText.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/FCommandText.h) | CRLF canonicalisation for `FCommand.txt` |
+| [BuildIdentity.h](https://github.com/Aquat1c/qohcaster/blob/main/src/client/BuildIdentity.h), [BuildIdentity.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/client/BuildIdentity.cpp) | executable and package identity, see [Content and compatibility](Content-and-Compatibility) |
 
 ## Entry points
 
@@ -290,7 +290,7 @@ The Replays page renders the replay browser model. Status, compatibility, action
 
 ## Probes and fixtures
 
-`probe --<mode>` launches the game offline into a 1v1 match with a runtime probe active and a time limit; the mode names map to the probe ids in [qoh99_probe.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99/qoh99_probe.h). The probe writes JSONL evidence and a summary into the session folder, and it waits for the runtime profile to be selected without spending its frame budget.
+`probe --<mode>` launches the game offline into a 1v1 match with a runtime probe active and a time limit; the mode names map to the probe ids in [qoh99_probe.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99/qoh99_probe.h). The probe writes JSONL evidence and a summary into the session folder, and it waits for the runtime profile to be selected without spending its frame budget.
 
 The game-free launch fixture exercises the launch mechanics with the caster as its own child: state directory probe, environment merge, UDP duplication with the Wine repair, named pipe and events, and suspended child creation with remote module resolution and post-loader confirmation. Each phase reports separately. The child stays alive until the parent has confirmed.
 

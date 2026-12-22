@@ -1,6 +1,6 @@
 # Direct boot
 
-Direct boot takes the game from launch to character select, or to a match, without the user touching the menus. The code is [DirectBoot.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DirectBoot.cpp) (the state machine and its writes) and [DirectBoot.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DirectBoot.h) (pure policy and the entry points).
+Direct boot takes the game from launch to character select, or to a match, without the user touching the menus. The code is [DirectBoot.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DirectBoot.cpp) (the state machine and its writes) and [DirectBoot.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DirectBoot.h) (pure policy and the entry points).
 
 ## Terms
 
@@ -132,6 +132,6 @@ A compile-time switch turns the tick into a log-only capture: it writes nothing 
 
 | File | Holds |
 | --- | --- |
-| [DirectBoot.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DirectBoot.h) | handoff models for two-fighter and network character select, match-entry check, Training policies, entry points |
-| [DirectBoot.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DirectBoot.cpp) | the phase machine, the writes, the tick ownership token |
-| [test_direct_boot_training.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/tests/test_direct_boot_training.cpp) | Training policies and launch validation |
+| [DirectBoot.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DirectBoot.h) | handoff models for two-fighter and network character select, match-entry check, Training policies, entry points |
+| [DirectBoot.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DirectBoot.cpp) | the phase machine, the writes, the tick ownership token |
+| [test_direct_boot_training.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/tests/test_direct_boot_training.cpp) | Training policies and launch validation |

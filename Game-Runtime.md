@@ -1,6 +1,6 @@
 # Game runtime
 
-This page describes what the injected `qoh99_netplay.dll` does on the game thread: how it takes over the game's per-frame dispatch, how it feeds input, how it saves, advances and rolls back, how it paces and presents, and how it ends a session. Almost all of it lives in one file, [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp), with the public surface in [GameHooks.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.h).
+This page describes what the injected `qoh99_netplay.dll` does on the game thread: how it takes over the game's per-frame dispatch, how it feeds input, how it saves, advances and rolls back, how it paces and presents, and how it ends a session. Almost all of it lives in one file, [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp), with the public surface in [GameHooks.h](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.h).
 
 Related pages:
 
@@ -155,7 +155,7 @@ Outside gameplay, and whenever every override is inactive, the wrap returns the 
 
 ### Input words
 
-Logical masks use the game's expanded form: buttons in bits 0 to 3, directions in bits 16 to 19. The wire, IPC, spectator stream and `.q99r` files use the compact 16-bit form (buttons 0 to 3, directions 8 to 11). All conversion goes through the one shared codec in [InputActions.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputActions.h). Local construction canonicalizes known actions; every wire, IPC and spectator boundary rejects unknown bits. Injecting a compact value directly aliases the buttons by coincidence and drops every direction.
+Logical masks use the game's expanded form: buttons in bits 0 to 3, directions in bits 16 to 19. The wire, IPC, spectator stream and `.q99r` files use the compact 16-bit form (buttons 0 to 3, directions 8 to 11). All conversion goes through the one shared codec in [InputActions.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputActions.h). Local construction canonicalizes known actions; every wire, IPC and spectator boundary rejects unknown bits. Injecting a compact value directly aliases the buttons by coincidence and drops every direction.
 
 The words handed to the game after deterministic frontend policy (carry gate, rematch masking, palette confirm) are kept per frame. Those, not the transport words before policy, are what replay and spectator playback must execute to reproduce the frame.
 
@@ -543,7 +543,7 @@ The balance controller runs once per cadence opportunity.
 Local input capture is keyed to the simulation frontier, so a stalled simulation would feed the peer nothing and drag it into the same stall. The producer creates one input record per canonical frame period while stalled. See [Rollback-and-Pacing](Rollback-and-Pacing) for the lead budget.
 
 - Production is rate-limited to one record per 16.5 ms. The hold sites poll every 1 ms, so an ungated producer would spend the whole lead budget inside one frame.
-- It stops while a quiesce report has frozen the local assignment tail and at an exact lifecycle barrier ([NetplayLifecyclePolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayLifecyclePolicy.h)). The rematch decision travels in the canonical input stream and local input is immutable, so pre-filled frames would silently refuse the tap and wedge the match with no desync.
+- It stops while a quiesce report has frozen the local assignment tail and at an exact lifecycle barrier ([NetplayLifecyclePolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayLifecyclePolicy.h)). The rematch decision travels in the canonical input stream and local input is immutable, so pre-filled frames would silently refuse the tap and wedge the match with no desync.
 - `QOH99_NP_DISABLE_INPUT_PRODUCER=1` selects the control arm.
 
 The producer prefers a fresh device sample so a button pressed during a stall is not lost. A fresh sample is taken only on the managed path, which reads worker-published snapshots and runs the pure evaluator with no device API and no game state touched. It is refused, and the held word is repeated instead, when:
@@ -567,7 +567,7 @@ The selected arm (producer on or off) is resolved once from the environment and 
 
 ## Run state classification and hold episodes
 
-Every point in the driver that decides what an opportunity does reports to one classifier ([NetplayRunState.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayRunState.h)). The classifier is pure; its states and precedence are on [Game policies](Game-Policies#run-state). The driver side is bookkeeping and logging. It never decides whether a frame runs.
+Every point in the driver that decides what an opportunity does reports to one classifier ([NetplayRunState.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayRunState.h)). The classifier is pure; its states and precedence are on [Game policies](Game-Policies#run-state). The driver side is bookkeeping and logging. It never decides whether a frame runs.
 
 - The two hold sites sit in a 1 ms retry poll. A transition is recorded at once; an unchanged state is re-sampled at most once per canonical frame period, so the ledger counts opportunities, not polls.
 - Only observed time is attributed. Several driver paths return before the classifier (layout refresh, everything before the session is running). A gap longer than 100 ms (about six frames) is a discontinuity: the ledger re-anchors and counts it instead of charging it to the current state.
@@ -906,7 +906,7 @@ Even for old recordings the locally observed state is restored exactly at takeov
 
 ## Audio integration in the game runtime
 
-The journal, reconciler and sink are described in [Audio](Audio). This section covers only what the hook layer in [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp) adds.
+The journal, reconciler and sink are described in [Audio](Audio). This section covers only what the hook layer in [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp) adds.
 
 ### No sound file reaches the simulation
 
@@ -972,7 +972,7 @@ The caster's Music and Sound settings (0..100, 0 silent) are applied through the
 The game stays in its LOCAL mode during every session, so it saves its whole profile image to `QOHcnf.key` on exit. Several roles force values into the active profile for the session. Those values must not reach the file.
 
 - Netplay and spectator playback force the P1-authoritative match rules, the hidden developer-function flags, five neutral frame-pacing controls and the boot-only debug-window switch. The BGM backend field is presentation-local and is not touched.
-- The display-flags dword is in the staged list because the netplay policy forces its full-colour bit ([FCommandNetplayPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/FCommandNetplayPolicy.h)). The forced bit lives in memory for the match; the file keeps what the player's config tool wrote. The policy only sets bit 0 of that dword. NoSound and Vsync share the dword and are preserved.
+- The display-flags dword is in the staged list because the netplay policy forces its full-colour bit ([FCommandNetplayPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/FCommandNetplayPolicy.h)). The forced bit lives in memory for the match; the file keeps what the player's config tool wrote. The policy only sets bit 0 of that dword. NoSound and Vsync share the dword and are preserved.
 - Offline training uses a narrower overlay: native infinite time, removal of scheduler-owned pacing fields, and the hidden ExtraFunction and pause flags.
 - Replay playback forces the recording's four match rules so the file reproduces. It is covered by the same restore. Without it, watching a recording with different match settings saves those settings over the player's own, and the first playback of such a file fails its active-versus-snapshot check.
 - Offline rebinds rewrite the native binding table, which lives inside the profile image. The stock descriptors are put back before the write.
@@ -1287,8 +1287,8 @@ Self-test tags are listed under Self-test mode. Format note: the frame counter i
 
 | File | Holds |
 | --- | --- |
-| [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp) | The dispatcher detours, the netplay, spectator, replay and self-test drivers, all native hook bodies, hook installation. |
-| [GameHooks.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.h) | Run modes, dispositions, the arm and configuration calls, the wrapper-facing pacing queries, the viewer status readout. |
+| [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp) | The dispatcher detours, the netplay, spectator, replay and self-test drivers, all native hook bodies, hook installation. |
+| [GameHooks.h](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.h) | Run modes, dispositions, the arm and configuration calls, the wrapper-facing pacing queries, the viewer status readout. |
 | `game/NetplaySchedulePolicy.h`, `game/NetplayRunState.h`, `game/NetplayLifecyclePolicy.h` | Pure policy the driver executes. |
 | `game/DirectBoot.*`, `game/DPlayTransport.*` | Deterministic boot and the player link. |
 | `netplay/RematchPrompt.h`, `netplay/RematchTheater.h` | Rematch theater rules and the agreement machine type. |

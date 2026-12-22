@@ -18,13 +18,13 @@ The journals live outside rollback snapshots. Restoring game memory must not era
 
 | Layer | File | Role |
 |---|---|---|
-| Types | [AudioTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/AudioTypes.h) | commands, endpoints, dispositions, tokens, telemetry; pure data |
-| Timeline | [AudioTimeline.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/AudioTimeline.h), [AudioTimeline.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/AudioTimeline.cpp) | ring of per-frame journals plus emission records |
-| Reconciler | [AudioReconciler.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/AudioReconciler.h), [AudioReconciler.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/AudioReconciler.cpp) | old against corrected, producing an ordered plan; pure |
-| Sink | [AudioSink.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/AudioSink.h) | the physical backend interface |
-| Runtime | [QohAudioRuntime.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/QohAudioRuntime.h), [QohAudioRuntime.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/QohAudioRuntime.cpp) | owner of the timeline, asset catalog, sink, BGM guard and telemetry |
-| BGM guard | [QohBgmBoundaryGuard.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/QohBgmBoundaryGuard.h) | queue of music transition requests |
-| WAV facts | [WaveMetadata.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/WaveMetadata.h), [WaveMetadata.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/audio/WaveMetadata.cpp) | RIFF/WAVE parsing, duration and cursor math |
+| Types | [AudioTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/AudioTypes.h) | commands, endpoints, dispositions, tokens, telemetry; pure data |
+| Timeline | [AudioTimeline.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/AudioTimeline.h), [AudioTimeline.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/AudioTimeline.cpp) | ring of per-frame journals plus emission records |
+| Reconciler | [AudioReconciler.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/AudioReconciler.h), [AudioReconciler.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/AudioReconciler.cpp) | old against corrected, producing an ordered plan; pure |
+| Sink | [AudioSink.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/AudioSink.h) | the physical backend interface |
+| Runtime | [QohAudioRuntime.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/QohAudioRuntime.h), [QohAudioRuntime.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/QohAudioRuntime.cpp) | owner of the timeline, asset catalog, sink, BGM guard and telemetry |
+| BGM guard | [QohBgmBoundaryGuard.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/QohBgmBoundaryGuard.h) | queue of music transition requests |
+| WAV facts | [WaveMetadata.h](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/WaveMetadata.h), [WaveMetadata.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/audio/WaveMetadata.cpp) | RIFF/WAVE parsing, duration and cursor math |
 
 `GameHooks.cpp` keeps only hook signatures, the thread-local disposition scope and ABI conversion. The runtime holds no game addresses; the hook layer supplies the native trampolines. There is one runtime instance per process, allocated on the heap because it is too large for a stack.
 
@@ -259,4 +259,4 @@ RIFF quirks:
 
 ## Tests
 
-Tests are under [tests](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/tree/main/src/audio/tests): the reconciler cases above, timeline capture and correction, the BGM guard, runtime takeover baselines, and WAV parsing.
+Tests are under [tests](https://github.com/Aquat1c/qohcaster/tree/main/src/audio/tests): the reconciler cases above, timeline capture and correction, the BGM guard, runtime takeover baselines, and WAV parsing.

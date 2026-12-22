@@ -19,7 +19,7 @@ This page has one section per policy. The surrounding mechanics are on other pag
 
 ## Schedule policy
 
-[NetplaySchedulePolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplaySchedulePolicy.h) decides, once per cadence opportunity, whether the player driver advances, corrects or holds, and how many frames it runs. It owns decisions, not game calls.
+[NetplaySchedulePolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplaySchedulePolicy.h) decides, once per cadence opportunity, whether the player driver advances, corrects or holds, and how many frames it runs. It owns decisions, not game calls.
 
 ### Contract
 
@@ -86,7 +86,7 @@ The plan's permissions are read before the first frame of the batch, and a round
 
 ## Pacing deadline
 
-[NetplayPacingDeadline.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayPacingDeadline.h) is the one visible frame clock for netplay.
+[NetplayPacingDeadline.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayPacingDeadline.h) is the one visible frame clock for netplay.
 
 - The ideal deadline is absolute and advances by one frame period per granted slot. That prevents cumulative sleep drift and keeps long-term game speed.
 - A second, presentation deadline spaces visible frames so a late frame is not followed by a short catch-up burst. A grant sets it to at least 7/8 of a frame after the poll.
@@ -125,7 +125,7 @@ Determinism is unaffected: the correction changes how fast wall time is spent, n
 
 ## Balance
 
-[RollbackBalancePolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/RollbackBalancePolicy.h) decides whether a peer pressure sample is safe to feed into the pace correction above.
+[RollbackBalancePolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/RollbackBalancePolicy.h) decides whether a peer pressure sample is safe to feed into the pace correction above.
 
 A match can be directionally unfair even with equal settings: one side spends the match near its prediction ceiling while the other predicts almost nothing. The low-depth side is receiving inputs early. If it briefly runs its own wall clock faster it also sends its inputs earlier, which gives the high-depth peer room back.
 
@@ -148,7 +148,7 @@ Paceable peer states are Running, CorrectionCatchUp, PredictionPressure, Emergen
 
 ## Input lateness time sync
 
-[InputLatenessEstimator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/InputLatenessEstimator.h) is the default pace controller. `QOH99_NP_PACE_MODE=depth` selects the trailing pace correction above instead. Both feed the same frame-period adjustment, and the balance checks above gate both: outside a usable sample the period is native.
+[InputLatenessEstimator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/InputLatenessEstimator.h) is the default pace controller. `QOH99_NP_PACE_MODE=depth` selects the trailing pace correction above instead. Both feed the same frame-period adjustment, and the balance checks above gate both: outside a usable sample the period is native.
 
 The signal is how far the two simulations are apart in wall time, not how deep either side predicts.
 
@@ -234,7 +234,7 @@ In depth mode the trailing side closes a gap with hidden frames: the frame-advan
 
 The allowance caps the forward headroom and the confirmed catch-up's frame count that the scheduler is given; `planSchedule` itself is the same in both modes. The decision is local to the trailing side. The leader's only assumption about the trailer is the rollback window, which stops the leader whatever the trailer does. The gate applies while the lateness controller owns the pace; when the sample is unusable (warm-up, a stale peer report) the scheduler runs as in depth mode.
 
-The closed-loop model in [test_input_lateness.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_input_lateness.cpp) (`runQohModel`) pairs a leader with a trailing peer that cannot run faster than nominal, with the scheduler's catch-up, window stop and debt. Started 2 frames apart, the pair ends within 0.1 frame with these rules and stays 2 frames apart with trailing-only steering. With the trailer dropping 1.4 frames every 4 or 8 s, and no repayment, the mean offset stays under 0.4 frame against about 2.0.
+The closed-loop model in [test_input_lateness.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_input_lateness.cpp) (`runQohModel`) pairs a leader with a trailing peer that cannot run faster than nominal, with the scheduler's catch-up, window stop and debt. Started 2 frames apart, the pair ends within 0.1 frame with these rules and stays 2 frames apart with trailing-only steering. With the trailer dropping 1.4 frames every 4 or 8 s, and no repayment, the mean offset stays under 0.4 frame against about 2.0.
 
 A second model (`runLoadModel`) runs both controllers on the real pacing deadline with random hitches, packet jitter and loss, a slow period, outages and freezes. With 0.5 dropped frames per second on one side and 1.4 on the other at 156 ms round trip, the mean distance between the two is 0.16 frame with the repayment. With the frames lost, a jump hold at 192/256 frame and an integral that stops at half a frame it is 1.5 frames, and the period moves almost eight times as much. The same tests bound the overshoot after a slow period, an outage and a freeze to less than 1 frame.
 
@@ -286,7 +286,7 @@ The balance policy uses the pressure report, not the extrapolated peer sim front
 
 ## Run state
 
-[NetplayRunState.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayRunState.h) names what the session is doing at each opportunity. It does not decide to hold: the schedule policy does, from the same facts, and the classifier is downstream of it. Two authorities for "may we advance" would be one too many.
+[NetplayRunState.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayRunState.h) names what the session is doing at each opportunity. It does not decide to hold: the schedule policy does, from the same facts, and the classifier is downstream of it. Two authorities for "may we advance" would be one too many.
 
 | State | Meaning | Stops canonical time |
 | --- | --- | --- |
@@ -319,7 +319,7 @@ An episode is one contiguous run of emergency opportunities. `HoldEpisodeLedger`
 
 ## Lifecycle policy
 
-[NetplayLifecyclePolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayLifecyclePolicy.h) holds the rules about scene and round boundaries.
+[NetplayLifecyclePolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayLifecyclePolicy.h) holds the rules about scene and round boundaries.
 
 ### Exact-input barrier
 
@@ -375,7 +375,7 @@ It reads no device, clock or local-only state, so players, corrections and spect
 
 ## Presentation policy
 
-[NetplayPresentationPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayPresentationPolicy.h) decides which native ticks may reach the display.
+[NetplayPresentationPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayPresentationPolicy.h) decides which native ticks may reach the display.
 
 | Tick kind | Meaning |
 | --- | --- |
@@ -395,7 +395,7 @@ The spectator cushion, elastic cadence and catch-up ladder are in [Spectating](S
 
 ## Frontend delay
 
-[FrontendDelayPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/FrontendDelayPolicy.h) sets the input delay for phases that do not roll back: menus, character select, results. Gameplay delay stays the peer-selected rollback delay.
+[FrontendDelayPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/FrontendDelayPolicy.h) sets the input delay for phases that do not roll back: menus, character select, results. Gameplay delay stays the peer-selected rollback delay.
 
 `frontendDelayForRttMicros(rtt, gameplayDelay, maximum)`:
 
@@ -415,7 +415,7 @@ The measurement must be the dwell-corrected microsecond round trip. A millisecon
 
 ## Runtime delay and rollback controls
 
-[RuntimeDelayControl.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/RuntimeDelayControl.h) is the edge and filter policy for the peer-local hotkeys that change gameplay delay and the rollback window in a session. The key sampler is in the hooks.
+[RuntimeDelayControl.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/RuntimeDelayControl.h) is the edge and filter policy for the peer-local hotkeys that change gameplay delay and the rollback window in a session. The key sampler is in the hooks.
 
 | Control | Keys | Range |
 | --- | --- | --- |
@@ -455,7 +455,7 @@ Bounded waits defined by the policy headers:
 
 ## Deterministic audio
 
-[DeterministicAudioPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DeterministicAudioPolicy.h) covers the few sounds whose playback status the simulation reads. The rule: nothing about a sound file, not its length and not its presence, may reach the simulation.
+[DeterministicAudioPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DeterministicAudioPolicy.h) covers the few sounds whose playback status the simulation reads. The rule: nothing about a sound file, not its length and not its presence, may reach the simulation.
 
 - Eleven sound ids gate simulation control flow: 2, 4, 6 and 8 (character-select voice completion), 162 (round announcement) and 166 to 171 (the six round-result announcements). Every other sound is presentation-only and must not enlarge rollback state.
 - Their lengths are frozen in code, in frames at 60.6 Hz, and are not read from the installation:
@@ -480,7 +480,7 @@ The audio pipeline itself is on [Audio](Audio).
 
 ## Deterministic config
 
-[DeterministicConfigPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DeterministicConfigPolicy.h):
+[DeterministicConfigPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DeterministicConfigPolicy.h):
 
 - `netActiveConfigIdentityValid`: once Ready captures a selected profile, a change of the profile or of its derived input-binding owner would swap rules under an immutable session. The check fails closed.
 - `qohConfigSaveSucceeded`: the game's config save returns exactly one after it opens, writes and closes the config image, and zero when it cannot open the destination.
@@ -489,7 +489,7 @@ Which config fields are normalised and why is in [Savestate and determinism](Sav
 
 ## FCommand defaults
 
-[FCommandNetplayPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/FCommandNetplayPolicy.h) lists the developer-file values netplay forces. Only values that can change simulation, pacing, the native network mode or locally driven developer state are in the set. Presentation settings (no sound, vsync, BGM path and play type, screen mode, priority) are not rewritten and not restored.
+[FCommandNetplayPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/FCommandNetplayPolicy.h) lists the developer-file values netplay forces. Only values that can change simulation, pacing, the native network mode or locally driven developer state are in the set. Presentation settings (no sound, vsync, BGM path and play type, screen mode, priority) are not rewritten and not restored.
 
 `applyNetplayFCommandDefaults`:
 
@@ -502,11 +502,11 @@ Full colour is forced because the game branches on it to decide whether whole ef
 
 ## Native developer keys
 
-[NativeDeveloperKeyPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NativeDeveloperKeyPolicy.h) decides who owns the game's native debug keys (F2 to F9, F12, Delete). The user's own setting is respected only in an interactive offline run whose launch allows it, with no Training, replay, spectator or netplay ownership. Every other case forces them off.
+[NativeDeveloperKeyPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NativeDeveloperKeyPolicy.h) decides who owns the game's native debug keys (F2 to F9, F12, Delete). The user's own setting is respected only in an interactive offline run whose launch allows it, with no Training, replay, spectator or netplay ownership. Every other case forces them off.
 
 ## Native HUD visibility
 
-[NativeHudPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NativeHudPolicy.h) is the policy for hiding parts of the game's own match HUD. It holds no addresses, detours or memory access.
+[NativeHudPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NativeHudPolicy.h) is the policy for hiding parts of the game's own match HUD. It holds no addresses, detours or memory access.
 
 Two rules:
 
@@ -557,7 +557,7 @@ Training and replay keep independent layouts. Presets name common layouts (for e
 
 ## Session presentation
 
-[SessionPresentation.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/SessionPresentation.h) cleans player names. Names are presentation data, but they cross trust boundaries and are copied into the game's small legacy buffers.
+[SessionPresentation.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/SessionPresentation.h) cleans player names. Names are presentation data, but they cross trust boundaries and are copied into the game's small legacy buffers.
 
 - `canonicalPlayerNameForCodePage` keeps the narrow code-page bytes, removes characters that can forge logs or window titles or collide with the game's `0|name` parser, collapses whitespace and bounds the result to 20 bytes. An empty or unsafe name becomes "Player".
 - Characters are found whole without transcoding, so truncation never keeps a lone lead byte. An invalid byte is consumed alone; the next byte may start a valid character.
@@ -566,7 +566,7 @@ Training and replay keep independent layouts. Presets name common layouts (for e
 
 ## Palette bridge
 
-[PaletteBridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/PaletteBridge.h) is the injected DLL's one route to the wrapper's palette layer. The wrapper owns the validator, the per-slot tables and the lookup rebuild.
+[PaletteBridge.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/PaletteBridge.h) is the injected DLL's one route to the wrapper's palette layer. The wrapper owns the validator, the per-slot tables and the lookup rebuild.
 
 - The exports are resolved with `GetProcAddress` and may be absent: an older wrapper beside a newer DLL has none. Custom palettes then do nothing, and netplay and playback are unaffected. The absence is logged once.
 - `paletteDeclareOwnership` says which fighters this machine chose colours for. Netplay: only the slot this player drives; the other palette arrives from its owner. Replay playback: none. Offline and Training: all. It is declared on every transition, because one process moves between offline, netplay and playback without restarting.
@@ -577,14 +577,14 @@ Training and replay keep independent layouts. Presets name common layouts (for e
 
 These are observers. Nothing they return may feed a simulation, prediction, pacing or transport decision.
 
-- [NetplayPacingTelemetry.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/NetplayPacingTelemetry.h): an allocation-free accumulator for the pacing log. The canonical frontier alone hides burst and stall cadence and says nothing about whether the game's native counter advanced. `nativeSimulationAdvanced` also looks at the arena selector, because the game clears its step counter once per synthetic second and a real step would otherwise read as no change. A window rollover keeps the cross-window interval.
-- [RollbackHealthTelemetry.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/RollbackHealthTelemetry.h): caller-clocked health reports for a rollback session, one per second of observations, so a stalled session still reports. Adapter hold reasons label holds the game adapter imposed: test-barrier, delay-drain, session-event, layout-refresh, exact-input, presentation-gate, rollback-setup, layout-barrier, correction-wait, frame-advantage. Runnable and blocked wall time count a simultaneous scheduler and adapter hold once and sum to the elapsed time. The new-forward counter includes hidden catch-up ticks and does not mean presented frames.
-- [LifecycleStateTrace.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/LifecycleStateTrace.h): transition tracing for the native scene, match substate and round-result stage, plus cost accounting. The caller gates every observation on the native tick counter changing; a scan is a few loads and compares; formatting happens only on a transition or a window close. `KoWindowAccounting` accrues wall time per result stage while a KO window is open and reports the stretch against native cost (one tick per frame at 60.6 Hz) in permille. `CadenceBudget` attributes a window's wall clock to buckets (tick, exact-input hold, prediction hold, correction and others) and reports what the buckets do not explain. Timers tick every frame and never cause a trace line by themselves.
+- [NetplayPacingTelemetry.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/NetplayPacingTelemetry.h): an allocation-free accumulator for the pacing log. The canonical frontier alone hides burst and stall cadence and says nothing about whether the game's native counter advanced. `nativeSimulationAdvanced` also looks at the arena selector, because the game clears its step counter once per synthetic second and a real step would otherwise read as no change. A window rollover keeps the cross-window interval.
+- [RollbackHealthTelemetry.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/RollbackHealthTelemetry.h): caller-clocked health reports for a rollback session, one per second of observations, so a stalled session still reports. Adapter hold reasons label holds the game adapter imposed: test-barrier, delay-drain, session-event, layout-refresh, exact-input, presentation-gate, rollback-setup, layout-barrier, correction-wait, frame-advantage. Runnable and blocked wall time count a simultaneous scheduler and adapter hold once and sum to the elapsed time. The new-forward counter includes hidden catch-up ticks and does not mean presented frames.
+- [LifecycleStateTrace.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/LifecycleStateTrace.h): transition tracing for the native scene, match substate and round-result stage, plus cost accounting. The caller gates every observation on the native tick counter changing; a scan is a few loads and compares; formatting happens only on a transition or a window close. `KoWindowAccounting` accrues wall time per result stage while a KO window is open and reports the stretch against native cost (one tick per frame at 60.6 Hz) in permille. `CadenceBudget` attributes a window's wall clock to buckets (tick, exact-input hold, prediction hold, correction and others) and reports what the buckets do not explain. Timers tick every frame and never cause a trace line by themselves.
 
 ## Tests
 
 | Test | Covers |
 | --- | --- |
-| [test_native_hud_policy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/tests/test_native_hud_policy.cpp) | HUD owner model, the zero-effect property outside Training and replay, groups, presets, migration |
-| [test_state_proof_digest.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/tests/test_state_proof_digest.cpp) | the state digest |
-| [test_schedule_policy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_schedule_policy.cpp), [test_run_state.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_run_state.cpp) | schedule, debt, run state |
+| [test_native_hud_policy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/tests/test_native_hud_policy.cpp) | HUD owner model, the zero-effect property outside Training and replay, groups, presets, migration |
+| [test_state_proof_digest.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/tests/test_state_proof_digest.cpp) | the state digest |
+| [test_schedule_policy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_schedule_policy.cpp), [test_run_state.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_run_state.cpp) | schedule, debt, run state |

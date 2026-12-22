@@ -4,13 +4,13 @@ This page describes the test code under `src/net/tests`, `netplay/tests`, `relay
 
 ## Harness
 
-[TestHarness.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/TestHarness.h) registers tests and provides the check macros. A check that guards a later dereference or index must use the "require" form, which ends the current test after recording the failure. Continuing would turn an ordinary regression into an access violation.
+[TestHarness.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/TestHarness.h) registers tests and provides the check macros. A check that guards a later dereference or index must use the "require" form, which ends the current test after recording the failure. Continuing would turn an ordinary regression into an access violation.
 
-[test_main.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_main.cpp) runs each test inside a structured-exception guard so a crash is reported as a test name and exception code instead of a modal Windows error dialog. The wrapper that holds the guard contains no C++ objects that need unwinding, which is what makes the guard legal there.
+[test_main.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_main.cpp) runs each test inside a structured-exception guard so a crash is reported as a test name and exception code instead of a modal Windows error dialog. The wrapper that holds the guard contains no C++ objects that need unwinding, which is what makes the guard legal there.
 
 ## Executable fixtures
 
-Some tests read the real game executables. [RuntimeExecutableFixtures.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/RuntimeExecutableFixtures.h) finds them through the environment variable `QOH99_RE_EVIDENCE_ROOT`, which must contain:
+Some tests read the real game executables. [RuntimeExecutableFixtures.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/RuntimeExecutableFixtures.h) finds them through the environment variable `QOH99_RE_EVIDENCE_ROOT`, which must contain:
 
 ```
 <root>/november/qoh99.exe
@@ -19,20 +19,20 @@ Some tests read the real game executables. [RuntimeExecutableFixtures.h](https:/
 
 The evidence root is an explicit prerequisite. Fixtures are never inferred from files at the repository root, and there is no fallback.
 
-[PinnedImageBytes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/PinnedImageBytes.h) is a small read-only PE section walker that answers "what bytes are at this virtual address" for a fixture on disk.
+[PinnedImageBytes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/PinnedImageBytes.h) is a small read-only PE section walker that answers "what bytes are at this virtual address" for a fixture on disk.
 
 - It parses the file itself, with the same arithmetic the model generator uses. A qualification test must compare the catalog's curated bytes with something obtained independently; feeding the catalog its own bytes would assert that a header equals itself.
 - It is not a loader. A file image and a loaded image agree on the code section, the only region it is used for. They do not agree on the uninitialised tail of the data section, so a read of an address with no raw bytes in the file is refused, not invented. The gap between file image and loaded image is closed by the live log line, not here.
 
 ## Build identity and signatures
 
-[test_build_identity.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_build_identity.cpp):
+[test_build_identity.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_build_identity.cpp):
 
 - A known executable digest says nothing about the character files beside it; admission asks the content manifest separately.
 - The two qualified builds have the same size and machine type. Only an exact hash tells them apart, which is why nothing weaker may select a profile.
 - The test binary links the build-identity code and so contains the current marker. The PE kind check must reject an EXE before the marker search can mistake it for the netplay DLL.
 
-[test_build_signatures.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_build_signatures.cpp) checks every mandatory hook-prologue signature against both qualified executables at the address each build's profile resolves.
+[test_build_signatures.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_build_signatures.cpp) checks every mandatory hook-prologue signature against both qualified executables at the address each build's profile resolves.
 
 - Why it reads binaries: some signature windows span an `E8 rel32` call. When the call site or the callee moves between builds, the encoded displacement changes even though the instruction means the same. A source lint cannot hold that invariant; the question is about bytes in two files.
 - The signatures are transcribed in the same order and with the same names as the runtime, so the two lists can be compared by eye.
@@ -46,22 +46,22 @@ The evidence root is an explicit prerequisite. Fixtures are never inferred from 
 
 | Suite | Covers |
 |---|---|
-| [test_pacing_budget.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_pacing_budget.cpp) | one-way conversion, margins, directional budgets, presets, floors, the balanced curve |
-| [test_rollback_session.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_rollback_session.cpp) | capture, prediction, rollback, boundary exits, delay and window changes, drains |
-| [test_core.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_core.cpp) | the player link: handshake, input acknowledgement, send order, hashes, terminal errors, channels |
-| [test_wire.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_wire.cpp) | player-link codec, field boundaries, rejections, player wording of mismatches |
-| [test_route_metrics.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_route_metrics.cpp) | tick conversion, rolling statistics, the route estimator |
-| [test_route_candidates.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_route_candidates.cpp), [test_route_selection.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_route_selection.cpp), [test_relay_route.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_relay_route.cpp) | classification, validation, labels, selection, commit |
-| [test_relay_protocol.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_relay_protocol.cpp), [test_relay_client.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_relay_client.cpp) | relay codec and client state machines |
-| [test_rematch_prompt.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_rematch_prompt.cpp), [test_rematch_theater.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_rematch_theater.cpp) | rematch agreement and theater predicates |
-| [test_schedule_policy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_schedule_policy.cpp), [test_run_state.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_run_state.cpp), [test_runtime_session_ui.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_runtime_session_ui.cpp) | scheduling, run state, pacing deadlines and session UI policy that live in `src/game/` |
-| [test_udp_loopback.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_udp_loopback.cpp), [test_zero_timeout.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_zero_timeout.cpp) | loopback socket behaviour, zero-timeout pumping, text handling |
-| [test_addressing.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/tests/test_addressing.cpp) | numeric parsing, name resolution, secure random, client intent, spectate URI, observed endpoint client |
-| [test_autopunch.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/tests/test_autopunch.cpp) | punch codec byte for byte, session schedule, source peer set |
-| [test_control_link.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/tests/test_control_link.cpp) | control link establishment, sharing, loss, listener, dial |
-| [test_port_mapper.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/tests/test_port_mapper.cpp) | the pure port-mapping wire layer |
-| [test_relay_server_core.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/tests/test_relay_server_core.cpp), [test_relay_service.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/tests/test_relay_service.cpp) | relay inspectors, codec families, the whole service |
-| [test_savestate.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/tests/test_savestate.cpp), [test_hash_and_runtime.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/tests/test_hash_and_runtime.cpp) | capture set, restore rules, hash profiles, the replay facade |
+| [test_pacing_budget.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_pacing_budget.cpp) | one-way conversion, margins, directional budgets, presets, floors, the balanced curve |
+| [test_rollback_session.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_rollback_session.cpp) | capture, prediction, rollback, boundary exits, delay and window changes, drains |
+| [test_core.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_core.cpp) | the player link: handshake, input acknowledgement, send order, hashes, terminal errors, channels |
+| [test_wire.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_wire.cpp) | player-link codec, field boundaries, rejections, player wording of mismatches |
+| [test_route_metrics.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_route_metrics.cpp) | tick conversion, rolling statistics, the route estimator |
+| [test_route_candidates.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_route_candidates.cpp), [test_route_selection.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_route_selection.cpp), [test_relay_route.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_relay_route.cpp) | classification, validation, labels, selection, commit |
+| [test_relay_protocol.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_relay_protocol.cpp), [test_relay_client.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_relay_client.cpp) | relay codec and client state machines |
+| [test_rematch_prompt.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_rematch_prompt.cpp), [test_rematch_theater.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_rematch_theater.cpp) | rematch agreement and theater predicates |
+| [test_schedule_policy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_schedule_policy.cpp), [test_run_state.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_run_state.cpp), [test_runtime_session_ui.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_runtime_session_ui.cpp) | scheduling, run state, pacing deadlines and session UI policy that live in `src/game/` |
+| [test_udp_loopback.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_udp_loopback.cpp), [test_zero_timeout.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_zero_timeout.cpp) | loopback socket behaviour, zero-timeout pumping, text handling |
+| [test_addressing.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/tests/test_addressing.cpp) | numeric parsing, name resolution, secure random, client intent, spectate URI, observed endpoint client |
+| [test_autopunch.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/tests/test_autopunch.cpp) | punch codec byte for byte, session schedule, source peer set |
+| [test_control_link.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/tests/test_control_link.cpp) | control link establishment, sharing, loss, listener, dial |
+| [test_port_mapper.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/tests/test_port_mapper.cpp) | the pure port-mapping wire layer |
+| [test_relay_server_core.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/tests/test_relay_server_core.cpp), [test_relay_service.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/tests/test_relay_service.cpp) | relay inspectors, codec families, the whole service |
+| [test_savestate.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/tests/test_savestate.cpp), [test_hash_and_runtime.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/tests/test_hash_and_runtime.cpp) | capture set, restore rules, hash profiles, the replay facade |
 
 Design notes:
 
@@ -130,14 +130,14 @@ Savestate facts (from `test_hash_and_runtime.cpp`): one word in the data section
 
 The `soak/` directory is a deterministic end-to-end harness.
 
-- [DeterministicNetwork.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/soak/DeterministicNetwork.h): a logical datagram network with loss, delay, duplication and reordering. Randomness is counter-based and scoped to each direction, so adding a consumer or a link cannot disturb another player's fault sequence. Due packets are delivered in stable (deadline, ordinal) order. For long runs the per-decision log can be dropped; the rolling digest and aggregate counters remain.
-- [ToySimulation.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/soak/ToySimulation.h): a small state machine with enough cross-player and RNG-driven transitions to expose wrong input order, incomplete restore or replay drift. Scripted inputs are pure counter-derived values inside the canonical fighter mask, with opposite directions mutually exclusive.
-- [SoakRunner.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/soak/SoakRunner.h): runs the whole matrix and returns zero only if every peer, oracle, acknowledgement, rollback, stall and spectator invariant held. The profiles include an asymmetric one (one direction worse than the other, with independent per-peer delay and rollback), so no symmetric assumption can pass by accident, and a long-route profile that produces corrections deeper than 8 frames. Capture is called repeatedly while prediction-limited to prove a stall cannot relabel or duplicate a local input.
-- [ProductionStackSoak.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/soak/ProductionStackSoak.h): runs the shipped spectator configuration and the shipped catch-up policy, not private test values; a stress variant must be declared explicitly. It measures convergence while the source is still live, because waiting only for completion after the archive is sealed cannot detect a viewer that stays permanently behind a growing archive. Duplicated datagrams are expected to be suppressed by the spectator protocol's replay window.
+- [DeterministicNetwork.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/soak/DeterministicNetwork.h): a logical datagram network with loss, delay, duplication and reordering. Randomness is counter-based and scoped to each direction, so adding a consumer or a link cannot disturb another player's fault sequence. Due packets are delivered in stable (deadline, ordinal) order. For long runs the per-decision log can be dropped; the rolling digest and aggregate counters remain.
+- [ToySimulation.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/soak/ToySimulation.h): a small state machine with enough cross-player and RNG-driven transitions to expose wrong input order, incomplete restore or replay drift. Scripted inputs are pure counter-derived values inside the canonical fighter mask, with opposite directions mutually exclusive.
+- [SoakRunner.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/soak/SoakRunner.h): runs the whole matrix and returns zero only if every peer, oracle, acknowledgement, rollback, stall and spectator invariant held. The profiles include an asymmetric one (one direction worse than the other, with independent per-peer delay and rollback), so no symmetric assumption can pass by accident, and a long-route profile that produces corrections deeper than 8 frames. Capture is called repeatedly while prediction-limited to prove a stall cannot relabel or duplicate a local input.
+- [ProductionStackSoak.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/soak/ProductionStackSoak.h): runs the shipped spectator configuration and the shipped catch-up policy, not private test values; a stress variant must be declared explicitly. It measures convergence while the source is still live, because waiting only for completion after the archive is sealed cannot detect a viewer that stays permanently behind a growing archive. Duplicated datagrams are expected to be suppressed by the spectator protocol's replay window.
 
 ## The remote end-to-end agent
 
-`qoh99_e2e_agent.exe` ([qoh99_e2e_agent.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/agent/qoh99_e2e_agent.cpp)) is the remote half of the distributed live-game harness. The controller script finds a caster's child game process, reads and writes its memory, suspends its frame thread, enumerates its windows and posts close messages. To place a role on a second machine, all of that has to happen there.
+`qoh99_e2e_agent.exe` ([qoh99_e2e_agent.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/agent/qoh99_e2e_agent.cpp)) is the remote half of the distributed live-game harness. The controller script finds a caster's child game process, reads and writes its memory, suspends its frame thread, enumerates its windows and posts close messages. To place a role on a second machine, all of that has to happen there.
 
 Why a small 32-bit Windows executable run under Wine in the same prefix and session as the game:
 

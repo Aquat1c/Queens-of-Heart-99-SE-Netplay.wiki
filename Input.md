@@ -21,7 +21,7 @@ None of the evaluator state is rollback savestate. Replay and rollback resimulat
 
 ## Action model
 
-[InputActions.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputActions.h) is the one home for the eight fighter actions and the conversions between mask layouts. No other code may duplicate the bit conversion.
+[InputActions.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputActions.h) is the one home for the eight fighter actions and the conversions between mask layouts. No other code may duplicate the bit conversion.
 
 The eight actions, in the game's native action-table order: Up, Down, Left, Right, A (light), B (medium), C (strong), D (stand).
 
@@ -43,7 +43,7 @@ Facing: when facing is 1 the game swaps horizontal directions. It tests Right fi
 
 ## Profiles and the controls file
 
-[InputProfile.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputProfile.h) and [InputProfile.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputProfile.cpp) hold the user-level schema and a strict JSON codec.
+[InputProfile.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputProfile.h) and [InputProfile.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputProfile.cpp) hold the user-level schema and a strict JSON codec.
 
 A profile holds, per fighter action, a list of binding tokens. A token is a keyboard scan code or a controller button, axis or hat. Axis bindings carry a press threshold (default 0.50) and a release threshold (default 0.35). A profile also holds the selected device identity, the SDL mapping identity for semantic bindings, the SOCD policy and `probeBackend`.
 
@@ -77,9 +77,9 @@ Raw button, axis and hat tokens are positions in what the capturing backend enum
 
 ## The compiler
 
-[InputCompiler.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputCompiler.h) and [InputCompiler.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputCompiler.cpp) compile a profile into an `InputLaunchConfig` and the mode controls into a `CompiledModeControlsV1`.
+[InputCompiler.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputCompiler.h) and [InputCompiler.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputCompiler.cpp) compile a profile into an `InputLaunchConfig` and the mode controls into a `CompiledModeControlsV1`.
 
-[InputLaunchConfig.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputLaunchConfig.h) defines the compiled form. It contains only bounded plain data: source mode, keyboard bindings, a deduplicated controller probe table, fixed-point thresholds and calibration, SOCD and focus policy, the device matcher, the mapping identity, the raw probe backend and a diagnostics-only profile hash. It carries no JSON, pointers, callbacks, SDL handles, live instance ids or peer-visible device details.
+[InputLaunchConfig.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputLaunchConfig.h) defines the compiled form. It contains only bounded plain data: source mode, keyboard bindings, a deduplicated controller probe table, fixed-point thresholds and calibration, SOCD and focus policy, the device matcher, the mapping identity, the raw probe backend and a diagnostics-only profile hash. It carries no JSON, pointers, callbacks, SDL handles, live instance ids or peer-visible device details.
 
 Limits:
 
@@ -126,7 +126,7 @@ Triggers are the SDL gamepad axes 4 (left) and 5 (right). They are unipolar: the
 
 ## The evaluator
 
-[BindingEvaluator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/BindingEvaluator.h) and [BindingEvaluator.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/BindingEvaluator.cpp) turn snapshots into one action mask. The code is pure: no devices, clocks, threads or allocation. The DLL calls `evaluate()` exactly once per forward physical capture. The caster preview links the same code, so both produce identical results from identical snapshots.
+[BindingEvaluator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/BindingEvaluator.h) and [BindingEvaluator.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/BindingEvaluator.cpp) turn snapshots into one action mask. The code is pure: no devices, clocks, threads or allocation. The DLL calls `evaluate()` exactly once per forward physical capture. The caster preview links the same code, so both produce identical results from identical snapshots.
 
 `evaluate()` is the only thing that advances this state: per-direction axis latches, per-source rearm gates, focus-edge serial requirements and the cross-source last-input memory.
 
@@ -200,7 +200,7 @@ All layers must agree. If one refuses what another accepts, the Controls page st
 
 ## Workers and snapshots
 
-[InputWorkers.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputWorkers.h) and [InputWorkers.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputWorkers.cpp) run one keyboard worker and one controller worker.
+[InputWorkers.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputWorkers.h) and [InputWorkers.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputWorkers.cpp) run one keyboard worker and one controller worker.
 
 Worker rules:
 
@@ -221,7 +221,7 @@ Controller worker states that are not "serving a device" are published for diagn
 
 ### Snapshot publication
 
-[InputSnapshots.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputSnapshots.h) implements a two-slot, single-reader hazard publication. It is not a seqlock: a seqlock over non-atomic fields is a data race.
+[InputSnapshots.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputSnapshots.h) implements a two-slot, single-reader hazard publication. It is not a seqlock: a seqlock over non-atomic fields is a data race.
 
 - The writer never touches the slot the reader hazards. If the reader currently hazards the inactive slot, the writer skips this publish and retries on its next cadence. It never waits.
 - The reader publishes its hazard, then revalidates the active index. It retries at most `kSnapshotReaderRetryCap` (4) times. On failure the caller emits neutral for that source and enters the rearm gate.
@@ -232,9 +232,9 @@ Controller worker states that are not "serving a device" are published for diagn
 
 ### Keyboard backend
 
-[DirectInput8KeyboardBackend.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DirectInput8KeyboardBackend.cpp) creates its own DirectInput8 system-keyboard device on the worker thread with background, non-exclusive cooperative flags. The worker polls through focus changes; the separate game-window focus gate decides whether a capture may use the state. `DIERR_INPUTLOST` and `DIERR_NOTACQUIRED` reacquire. A persistent failure faults the slot, so a stalled HID call never reaches the game thread.
+[DirectInput8KeyboardBackend.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DirectInput8KeyboardBackend.cpp) creates its own DirectInput8 system-keyboard device on the worker thread with background, non-exclusive cooperative flags. The worker polls through focus changes; the separate game-window focus gate decides whether a capture may use the state. `DIERR_INPUTLOST` and `DIERR_NOTACQUIRED` reacquire. A persistent failure faults the slot, so a stalled HID call never reaches the game thread.
 
-[KeyboardScanCodec.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/KeyboardScanCodec.h) and [KeyboardScanCodec.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/KeyboardScanCodec.cpp) map a Raw Input make code plus E0/E1 flags to the DIK byte the profile stores. The identity is a physical scan code, never a layout-dependent character.
+[KeyboardScanCodec.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/KeyboardScanCodec.h) and [KeyboardScanCodec.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/KeyboardScanCodec.cpp) map a Raw Input make code plus E0/E1 flags to the DIK byte the profile stores. The identity is a physical scan code, never a layout-dependent character.
 
 - Plain set-1 make codes are the DIK value for the base range.
 - Extended (E0) keys map through a table: numpad Enter, right Ctrl, numpad `/`, PrintScreen, right Alt, the navigation cluster, the arrows, the Windows and Menu keys. Left and right modifiers stay distinct, and numpad keys stay distinct from extended navigation keys.
@@ -246,7 +246,7 @@ Controller worker states that are not "serving a device" are published for diagn
 
 Two backends implement `IControllerBackend`.
 
-[SdlControllerBackend.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SdlControllerBackend.cpp) is built only when the pinned SDL3 x86 artifact is configured (`QOH99_SDL3_DIR`, defining `QOH99_WITH_SDL3`).
+[SdlControllerBackend.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SdlControllerBackend.cpp) is built only when the pinned SDL3 x86 artifact is configured (`QOH99_SDL3_DIR`, defining `QOH99_WITH_SDL3`).
 
 - It uses only worker-safe calls: update, enumerate, open, read, close. Joystick and gamepad event streams stay disabled and nothing pumps events.
 - A device opens one of three ways, and the log records which:
@@ -259,7 +259,7 @@ Two backends implement `IControllerBackend`.
 - Device names are sanitized and bounded before they reach logs or UI.
 - The path fingerprint is qualified by the pinned SDL version plus the path text. The caster computes the same qualification.
 
-[DirectInput8ControllerBackend.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DirectInput8ControllerBackend.cpp) has no external dependency.
+[DirectInput8ControllerBackend.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DirectInput8ControllerBackend.cpp) has no external dependency.
 
 - It serves buttons, signed axes and POV hats on any enumerable HID controller. Identity comes from the product GUID and the VID/PID embedded in it.
 - Xbox-class pads report both triggers on one combined axis under DirectInput, so the triggers cancel each other. Separated triggers and standardized labels need the SDL backend.
@@ -272,7 +272,7 @@ Two backends implement `IControllerBackend`.
 
 ### SDL lifecycle
 
-[SdlLifecycle.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SdlLifecycle.h) and [SdlLifecycle.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SdlLifecycle.cpp) own SDL init and quit.
+[SdlLifecycle.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SdlLifecycle.h) and [SdlLifecycle.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SdlLifecycle.cpp) own SDL init and quit.
 
 - `SDL_InitSubSystem` is main-thread-only and `SDL_QuitSubSystem` is not thread safe. So the subsystem lifecycle runs on the game's window thread, in the guarded native input-init hook and its teardown. The worker never does it, and neither does a replay stack.
 - SDL3 is delay loaded. Touching an SDL symbol before the load probe succeeds terminates the process. A missing or blocked `SDL3.dll` degrades to the DirectInput8 backend. A keyboard-only player must still launch. The load failure reason is logged once (126 = file not found, 5 = access denied).
@@ -285,7 +285,7 @@ Two backends implement `IControllerBackend`.
 
 ## Device identity
 
-[DeviceIdentity.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DeviceIdentity.h) and [DeviceIdentity.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DeviceIdentity.cpp) decide which connected candidate a compiled matcher names. The code is pure; candidates come from the worker's enumeration.
+[DeviceIdentity.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DeviceIdentity.h) and [DeviceIdentity.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DeviceIdentity.cpp) decide which connected candidate a compiled matcher names. The code is pure; candidates come from the worker's enumeration.
 
 Resolution order:
 
@@ -314,7 +314,7 @@ Recognized device families, used for reporting only (they never change selection
 
 ### Profile migration
 
-[DeviceMigration.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DeviceMigration.h) answers one question: the bound device is gone; is there exactly one replacement that can honour the profile's bindings? It decides and never applies.
+[DeviceMigration.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DeviceMigration.h) answers one question: the bound device is gone; is there exactly one replacement that can honour the profile's bindings? It decides and never applies.
 
 A bound device can vanish without a hardware fault: Steam Input or a similar remapper republishes it as a virtual pad, the stick moves to another USB port, or a reconnect hands out a new GUID.
 
@@ -327,7 +327,7 @@ Outcomes: still present (nothing to do), no candidates, migrate (exactly one), a
 
 ## Binding capture in the caster
 
-[ControllerPreview.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ControllerPreview.h) and [ControllerPreview.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ControllerPreview.cpp) run only in the caster. The preview opens a device, polls it on the UI thread while the Controls page is on screen, and is closed before a launch.
+[ControllerPreview.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ControllerPreview.h) and [ControllerPreview.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ControllerPreview.cpp) run only in the caster. The preview opens a device, polls it on the UI thread while the Controls page is on screen, and is closed before a launch.
 
 - It bootstraps SDL on the caster UI thread first. Device identity must come from the same backend the runtime will use. The bootstrap result is kept: a backend that cannot initialize is a page-level state reported once, not a fault on every device row. SDL is released on close even when backend creation failed after a successful bootstrap.
 - Two device modes, decided at open. Semantic: SDL recognizes the pad, bindings use standardized tokens, and the layout mapping is recorded in the profile. Raw: positional tokens in the namespace of the backend that captured them.
@@ -355,9 +355,9 @@ Press-to-identify: two boards of the same model with no serial and no distinguis
 
 Mode controls are local semantic actions such as pause, load state, input delay up or down, and opening the overlay menu. They never enter rollback, replay or spectator fighter streams, peer compatibility or content identity.
 
-- [ModeControlContract.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlContract.h): the action list, shared by the caster, the DLL and the wrapper. Numeric values are append-only. The table holds 39 descriptors (`kModeControlDescriptorCount`). The enabled set is a 64-bit mask (`1 << action`), so 64 is the capacity and new controls take free slots.
-- [ModeControlPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlPolicy.h), [ModeControlPolicy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlPolicy.cpp): authored defaults and the conflict policy. A move is transactional: it removes the physical binding from every hard conflict and installs it on the destination, or changes nothing.
-- [ModeControlEvaluator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlEvaluator.h), [ModeControlEvaluator.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlEvaluator.cpp): runtime evaluation.
+- [ModeControlContract.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlContract.h): the action list, shared by the caster, the DLL and the wrapper. Numeric values are append-only. The table holds 39 descriptors (`kModeControlDescriptorCount`). The enabled set is a 64-bit mask (`1 << action`), so 64 is the capacity and new controls take free slots.
+- [ModeControlPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlPolicy.h), [ModeControlPolicy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlPolicy.cpp): authored defaults and the conflict policy. A move is transactional: it removes the physical binding from every hard conflict and installs it on the destination, or changes nothing.
+- [ModeControlEvaluator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlEvaluator.h), [ModeControlEvaluator.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlEvaluator.cpp): runtime evaluation.
 
 Evaluator rules:
 
@@ -375,7 +375,7 @@ Policy notes:
 
 ### Menu navigation
 
-[MenuNavigationBridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/MenuNavigationBridge.h) drives the wrapper's in-game menu from the same logical mask the game is served. The wrapper cannot see pads: they belong to this module, its hotkey table is DIK only, and ImGui gamepad navigation is off there because its backend reads XInput and would bypass the player's bindings.
+[MenuNavigationBridge.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/MenuNavigationBridge.h) drives the wrapper's in-game menu from the same logical mask the game is served. The wrapper cannot see pads: they belong to this module, its hotkey table is DIK only, and ImGui gamepad navigation is off there because its backend reads XInput and would bypass the player's bindings.
 
 - No new bindings: the fighter directions move the cursor, A confirms, B goes back.
 - The masks of both players are OR'd, so either pad can drive the menu.
@@ -390,7 +390,7 @@ Policy notes:
 
 Online (netplay, and spectator with no authority): the managed pipeline above replaces the game's native input. Native DirectInput and WinMM initialization and polling are suppressed, and the hook layer drives both player slots from canonical masks. The launch carries exactly one local-player config.
 
-Offline (versus COM, local versus, practice, self-test) keeps the game's native input code. [NativeBindingTable.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/NativeBindingTable.h) translates a compiled config into the game's own binding-descriptor table:
+Offline (versus COM, local versus, practice, self-test) keeps the game's native input code. [NativeBindingTable.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/NativeBindingTable.h) translates a compiled config into the game's own binding-descriptor table:
 
 - The table holds 4 players × 8 actions × one 12-byte descriptor: source type, code or mask, callback. Source type 0 is keyboard with a DIK scan code. Action order equals `FightAction` order.
 - `buildNativeBindingPlan` produces the eight descriptors for one player. A keyboard descriptor must carry the game's keyboard callback, or the table is internally inconsistent.
@@ -405,7 +405,7 @@ Offline launches can carry configs for players 2..4 in addition to player 1 (thr
 
 Session events are owned by [Player link](Player-Link#session-events); this section covers the state machine only.
 
-[SessionEventTimeline.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SessionEventTimeline.h) is the state machine for events that both peers must apply at the same frame: pause, terminate, rematch commit, rematch decline and return to character select. It is pure and transport-agnostic. The caller feeds it authenticated peer messages and local scheduler facts.
+[SessionEventTimeline.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SessionEventTimeline.h) is the state machine for events that both peers must apply at the same frame: pause, terminate, rematch commit, rematch decline and return to character select. It is pure and transport-agnostic. The caller feeds it authenticated peer messages and local scheduler facts.
 
 State ladder: Requested, Quiescing, Prepared, AtBoundary, Committed, Applied.
 
@@ -431,9 +431,9 @@ The held winner screen is not a pause phase. A pause press there produces no edg
 
 The input viewer is an overlay drawn by the wrapper. It has one ABI, two producers (training and replay playback) and one consumer. It does not run in netplay, offline versus or spectating.
 
-- [InputDisplayTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayTypes.h): the snapshot ABI and the pure folding rules.
-- [InputDisplayPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayPublisher.h), [InputDisplayPublisher.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayPublisher.cpp): the publisher and the composer that owns the history rings.
-- [InputDisplayOverlayBridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayOverlayBridge.h): registration with the wrapper.
+- [InputDisplayTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayTypes.h): the snapshot ABI and the pure folding rules.
+- [InputDisplayPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayPublisher.h), [InputDisplayPublisher.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayPublisher.cpp): the publisher and the composer that owns the history rings.
+- [InputDisplayOverlayBridge.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayOverlayBridge.h): registration with the wrapper.
 
 ### What is shown
 
@@ -489,25 +489,25 @@ The wrapper resolves nothing on its own; the DLL asks to be polled. The bridge i
 
 | File | Holds |
 |---|---|
-| [InputActions.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputActions.h) | action codec and mask conversions |
-| [InputProfile.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputProfile.h), [InputProfile.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputProfile.cpp) | profile schema and the controls-file codec |
-| [InputCompiler.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputCompiler.h), [InputCompiler.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputCompiler.cpp) | profile to launch config |
-| [InputLaunchConfig.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputLaunchConfig.h) | compiled config, probes, envelope, validators |
-| [BindingEvaluator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/BindingEvaluator.h), [BindingEvaluator.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/BindingEvaluator.cpp) | thresholds, rearm gate, stall hold, SOCD, launch-config validation |
-| [InputSnapshots.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputSnapshots.h) | two-slot hazard publication |
-| [InputWorkers.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputWorkers.h), [InputWorkers.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputWorkers.cpp) | keyboard and controller workers, backend interfaces |
-| [DirectInput8KeyboardBackend.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DirectInput8KeyboardBackend.cpp) | runtime keyboard poller |
-| [KeyboardScanCodec.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/KeyboardScanCodec.h), [KeyboardScanCodec.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/KeyboardScanCodec.cpp) | Raw Input scan code to DIK |
-| [SdlControllerBackend.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SdlControllerBackend.cpp) | SDL3 gamepad and raw joystick backend |
-| [DirectInput8ControllerBackend.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DirectInput8ControllerBackend.cpp) | dependency-free controller backend |
-| [SdlLifecycle.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SdlLifecycle.h), [SdlLifecycle.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SdlLifecycle.cpp) | SDL load, init, quit, backend choice |
-| [DeviceIdentity.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DeviceIdentity.h), [DeviceIdentity.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DeviceIdentity.cpp) | matcher resolution, device families |
-| [DeviceMigration.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/DeviceMigration.h) | replacement-device decision |
-| [ControllerPreview.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ControllerPreview.h), [ControllerPreview.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ControllerPreview.cpp) | caster enumeration, capture, press-to-identify |
-| [NativeBindingTable.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/NativeBindingTable.h) | offline native descriptor plan |
-| [ModeControlContract.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlContract.h), [ModeControlPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlPolicy.h), [ModeControlPolicy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlPolicy.cpp), [ModeControlEvaluator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlEvaluator.h), [ModeControlEvaluator.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlEvaluator.cpp) | mode controls |
-| [MenuNavigationBridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/MenuNavigationBridge.h) | pad navigation of the wrapper menu |
-| [SessionEventTimeline.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/SessionEventTimeline.h) | pause, terminate and rematch state machine |
-| [InputDisplayTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayTypes.h), [InputDisplayPublisher.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayPublisher.h), [InputDisplayPublisher.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayPublisher.cpp), [InputDisplayOverlayBridge.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/InputDisplayOverlayBridge.h) | input viewer |
+| [InputActions.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputActions.h) | action codec and mask conversions |
+| [InputProfile.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputProfile.h), [InputProfile.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputProfile.cpp) | profile schema and the controls-file codec |
+| [InputCompiler.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputCompiler.h), [InputCompiler.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputCompiler.cpp) | profile to launch config |
+| [InputLaunchConfig.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputLaunchConfig.h) | compiled config, probes, envelope, validators |
+| [BindingEvaluator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/BindingEvaluator.h), [BindingEvaluator.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/BindingEvaluator.cpp) | thresholds, rearm gate, stall hold, SOCD, launch-config validation |
+| [InputSnapshots.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputSnapshots.h) | two-slot hazard publication |
+| [InputWorkers.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputWorkers.h), [InputWorkers.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputWorkers.cpp) | keyboard and controller workers, backend interfaces |
+| [DirectInput8KeyboardBackend.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DirectInput8KeyboardBackend.cpp) | runtime keyboard poller |
+| [KeyboardScanCodec.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/KeyboardScanCodec.h), [KeyboardScanCodec.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/KeyboardScanCodec.cpp) | Raw Input scan code to DIK |
+| [SdlControllerBackend.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SdlControllerBackend.cpp) | SDL3 gamepad and raw joystick backend |
+| [DirectInput8ControllerBackend.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DirectInput8ControllerBackend.cpp) | dependency-free controller backend |
+| [SdlLifecycle.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SdlLifecycle.h), [SdlLifecycle.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SdlLifecycle.cpp) | SDL load, init, quit, backend choice |
+| [DeviceIdentity.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DeviceIdentity.h), [DeviceIdentity.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DeviceIdentity.cpp) | matcher resolution, device families |
+| [DeviceMigration.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/DeviceMigration.h) | replacement-device decision |
+| [ControllerPreview.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ControllerPreview.h), [ControllerPreview.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ControllerPreview.cpp) | caster enumeration, capture, press-to-identify |
+| [NativeBindingTable.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/NativeBindingTable.h) | offline native descriptor plan |
+| [ModeControlContract.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlContract.h), [ModeControlPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlPolicy.h), [ModeControlPolicy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlPolicy.cpp), [ModeControlEvaluator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlEvaluator.h), [ModeControlEvaluator.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlEvaluator.cpp) | mode controls |
+| [MenuNavigationBridge.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/MenuNavigationBridge.h) | pad navigation of the wrapper menu |
+| [SessionEventTimeline.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/SessionEventTimeline.h) | pause, terminate and rematch state machine |
+| [InputDisplayTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayTypes.h), [InputDisplayPublisher.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayPublisher.h), [InputDisplayPublisher.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayPublisher.cpp), [InputDisplayOverlayBridge.h](https://github.com/Aquat1c/qohcaster/blob/main/src/input/InputDisplayOverlayBridge.h) | input viewer |
 
-Tests are under [tests](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/tree/main/src/input/tests).
+Tests are under [tests](https://github.com/Aquat1c/qohcaster/tree/main/src/input/tests).

@@ -8,13 +8,13 @@ The caster side of the same files (the session archive, the error screen, the an
 
 | File | Role |
 | --- | --- |
-| [Log.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/Log.h) | Bounded in-memory log ring, writer thread, the shared issue latch |
-| [Paths.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/Paths.h) | State root, logs root, replay root, session directory names |
-| [CrashContext.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/CrashContext.h), [CrashContext.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/CrashContext.cpp) | Pointer-free copy of an exception plus the last owned tick |
-| [CrashDump.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/CrashDump.h), [CrashDump.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/CrashDump.cpp) | Unhandled-exception filter, classified log lines, optional minidump |
-| [GameErrorJournal.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/GameErrorJournal.h) | Reader for the game's own error text file |
-| [SessionLogHighlights.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/SessionLogHighlights.h) | Picks the important lines of the current launch out of a log |
-| [DllMain.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/DllMain.cpp) | DLL entry, exports, startup order |
+| [Log.h](https://github.com/Aquat1c/qohcaster/blob/main/src/Log.h) | Bounded in-memory log ring, writer thread, the shared issue latch |
+| [Paths.h](https://github.com/Aquat1c/qohcaster/blob/main/src/Paths.h) | State root, logs root, replay root, session directory names |
+| [CrashContext.h](https://github.com/Aquat1c/qohcaster/blob/main/src/CrashContext.h), [CrashContext.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/CrashContext.cpp) | Pointer-free copy of an exception plus the last owned tick |
+| [CrashDump.h](https://github.com/Aquat1c/qohcaster/blob/main/src/CrashDump.h), [CrashDump.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/CrashDump.cpp) | Unhandled-exception filter, classified log lines, optional minidump |
+| [GameErrorJournal.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/GameErrorJournal.h) | Reader for the game's own error text file |
+| [SessionLogHighlights.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/SessionLogHighlights.h) | Picks the important lines of the current launch out of a log |
+| [DllMain.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/DllMain.cpp) | DLL entry, exports, startup order |
 
 ## Session directories
 
@@ -176,7 +176,7 @@ The self-test and determinism switches are listed on [Game runtime](Game-Runtime
 
 ## Fault injection
 
-Five test switches make one machine of a netplay session misbehave on purpose, so that time sync, rollback, the connection-lost path and the desync detector can be exercised between two real machines. The decisions are in [FaultInjectionPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/FaultInjectionPolicy.h); the runtime only reads the variables, counts frames and carries out the action.
+Five test switches make one machine of a netplay session misbehave on purpose, so that time sync, rollback, the connection-lost path and the desync detector can be exercised between two real machines. The decisions are in [FaultInjectionPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/FaultInjectionPolicy.h); the runtime only reads the variables, counts frames and carries out the action.
 
 - Each machine reads its own variables, once per process. A switch is inert when its variable is unset.
 - A value must start with `live-e2e:` and parse completely. Anything else, such as a bare number, a trailing character or a value out of range, leaves the switch off and logs `[fault] ignored <name>=<value>`.
@@ -214,7 +214,7 @@ On a LAN with enough input delay the peer's input is always there before its fra
 
 ## Scripted KO scenario
 
-`QOH99_NP_TEST_SCENARIO` plays Saori (P1) against Mizuho (P2) and ends each round with a chosen hit on a chosen body. It needs `QOH99_NP_TEST_CHARACTERS=0,1` and the same value on both machines, and on a viewer. The decisions are in [KoScenarioPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/KoScenarioPolicy.h).
+`QOH99_NP_TEST_SCENARIO` plays Saori (P1) against Mizuho (P2) and ends each round with a chosen hit on a chosen body. It needs `QOH99_NP_TEST_CHARACTERS=0,1` and the same value on both machines, and on a viewer. The decisions are in [KoScenarioPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/KoScenarioPolicy.h).
 
 | Value | Body that takes the last hit | Move |
 | --- | --- | --- |
@@ -255,7 +255,7 @@ A sample is a header line followed by one line per fighter object:
 
 Every KO also writes one `[ko-latch]` line when the stage leaves combat. It gives both bodies of each slot after the tick that decided the round: action, previous and pending action, pose flags, `settled`, `lost`, `altForm`, and the KO cause with the slot credited for it. The attacker's action is the `active` entry of that slot. The line stays in memory unless the log is being written. A predicted KO that a rollback withdraws leaves its line behind.
 
-The thresholds live in [KoStuckPolicy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/KoStuckPolicy.h).
+The thresholds live in [KoStuckPolicy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/KoStuckPolicy.h).
 
 ## Startup order
 
@@ -298,7 +298,7 @@ The modes themselves are described in [IPC](IPC#run-modes). Direct boot is in [D
 
 - `qoh99NetplayBuildContract` is a data marker. The caster reads it from the file to validate the DLL without loading it (see [IPC](IPC#build-contract-marker)).
 - `qoh99np_initialize` starts the runtime, as above.
-- `qoh99np_boot_tick` drives direct boot from the wrapper. It is defined in [DirectBoot.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DirectBoot.cpp).
+- `qoh99np_boot_tick` drives direct boot from the wrapper. It is defined in [DirectBoot.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DirectBoot.cpp).
 - The presentation exports (`qoh99np_presentation_disposition`, `qoh99np_owns_pacing`, `qoh99np_owns_network_pacing`, `qoh99np_presentation_try_acquire_slot_v2`, `qoh99np_presentation_commit`, `qoh99np_presentation_failed_v3`, `qoh99np_presentation_report`) are called by the wrapper. An export whose contract changes gets a new name, so a mismatched wrapper fails to bind and cannot call with the wrong layout.
 
 The client-private publisher confirms that it applied the runtime configuration with a `RuntimeApplied` receipt. The write has a 250 ms deadline.

@@ -6,8 +6,8 @@ This page covers `src/ipc`: the configuration block the caster hands to the inje
 
 `IpcConfig` is one packed struct. The caster (`qoh99caster.exe`) writes it to the injected `qoh99_netplay.dll` over a named pipe right after injection. It tells the DLL which mode to run, who the peer is, which sockets it owns, the compiled input configuration, and every identity the DLL must check before the game runs.
 
-- [IpcConfig.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/ipc/IpcConfig.h): the struct, its constants, the validators and the channel names.
-- [BuildContract.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/ipc/BuildContract.h): the build-contract marker and the static assertions that pin it.
+- [IpcConfig.h](https://github.com/Aquat1c/qohcaster/blob/main/src/ipc/IpcConfig.h): the struct, its constants, the validators and the channel names.
+- [BuildContract.h](https://github.com/Aquat1c/qohcaster/blob/main/src/ipc/BuildContract.h): the build-contract marker and the static assertions that pin it.
 
 The block is caster-to-DLL configuration. It is a one-shot, exact-size transfer: the DLL reads exactly `sizeof(IpcConfig)` bytes and checks `magic` and `version`. There is no negotiation and no partial read.
 

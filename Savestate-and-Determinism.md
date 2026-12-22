@@ -25,7 +25,7 @@ The game executable is a 32-bit image with a fixed image base, no ASLR and no re
 
 ## The region catalog
 
-The save set is derived, not hand-written. `saveRegions()` in [qoh99_game.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99_game.h) walks the model's `GameplayRegionCatalog` and takes every region whose relevance is DeterministicGameplay or RenderCosmetic. A production test locks this equivalence.
+The save set is derived, not hand-written. `saveRegions()` in [qoh99_game.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99_game.h) walks the model's `GameplayRegionCatalog` and takes every region whose relevance is DeterministicGameplay or RenderCosmetic. A production test locks this equivalence.
 
 Each region has a role. All captured roles are saved and restored; the role only decides hashing and comparison.
 
@@ -145,13 +145,13 @@ Bulk region bytes are hashed with a selectable primitive. The choice is baked in
 - `setHashAlgorithm` is called once per session before any proof is taken: the current algorithm for live play and recording, or the one a replay file recorded.
 - Only the bulk bytes vary. The small fixed-size folds are always FNV-1a, so the chaining semantics are the same for both.
 
-The block digest is [StateProofDigest.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/StateProofDigest.h), free of game state so its properties can be tested directly. Its rules:
+The block digest is [StateProofDigest.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/StateProofDigest.h), free of game state so its properties can be tested directly. Its rules:
 
 - It is a pure function of the bytes and the length. The length is mixed in, so a run of zeroes and a longer run of zeroes are distinct proofs.
 - It may use only unsigned integer arithmetic and `memcpy` for unaligned loads. No floating point, CPU feature detection, intrinsics, or anything derived from an address.
 - x86 is little-endian and the only target, so loads need no swap. A big-endian port would have to byte-swap to stay compatible with existing recordings.
 - The 64-bit result is widened from the lane state, not zero-extended from 32 bits.
-- The golden vectors in [test_state_proof_digest.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/tests/test_state_proof_digest.cpp) are frozen. A mismatch means the recorded proof format changed, which is allowed only with a new algorithm id, a schema bump and a compatibility entry that keeps existing replays playable.
+- The golden vectors in [test_state_proof_digest.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/tests/test_state_proof_digest.cpp) are frozen. A mismatch means the recorded proof format changed, which is allowed only with a new algorithm id, a schema bump and a compatibility entry that keeps existing replays playable.
 
 ### Asset fingerprint
 
@@ -210,7 +210,7 @@ Outside the state by design and handled elsewhere: sound files and mixer state (
 
 1. Add the row to the model's region catalog source and to the model manifest, bump the manifest's expected region count, and regenerate the model. Several checked-in outputs change.
 2. Update the pinned counts. They live in three tests: the generated-model test, the region-catalog test, and the production test that tracks the saved region count.
-3. If the region holds actor records (0x5FC bytes each), register every slot for descriptor canonicalisation in [RollbackManager.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/RollbackManager.cpp), next to the existing pools. Otherwise peers hash process-local descriptor pointers raw and report a desync. The list of descriptor roots is a different list: it names the roots that interior pointers resolve against.
+3. If the region holds actor records (0x5FC bytes each), register every slot for descriptor canonicalisation in [RollbackManager.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/RollbackManager.cpp), next to the existing pools. Otherwise peers hash process-local descriptor pointers raw and report a desync. The list of descriptor roots is a different list: it names the roots that interior pointers resolve against.
 4. Nothing else is needed for pairing safety. The layout fingerprint peers exchange after load contains the gameplay hash, so peers with different region sets refuse to pair. A replay state-hash mismatch is reported, not fatal.
 
 Prune or reclassify a region only after a green determinism run proves the new form.
@@ -219,8 +219,8 @@ Prune or reclassify a region only after a green determinism run proves the new f
 
 | File | Holds |
 | --- | --- |
-| [RollbackManager.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/RollbackManager.h) | the class, config constants, canonicalisation primitives, hash algorithm selection |
-| [RollbackManager.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/RollbackManager.cpp) | layout resolution, save, restore, compare, hash |
-| [qoh99_game.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99_game.h) | region roles, the derived save set, pointer regions |
-| [StateProofDigest.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/StateProofDigest.h) | the block digest |
-| [test_state_proof_digest.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/tests/test_state_proof_digest.cpp) | digest properties and golden vectors |
+| [RollbackManager.h](https://github.com/Aquat1c/qohcaster/blob/main/src/RollbackManager.h) | the class, config constants, canonicalisation primitives, hash algorithm selection |
+| [RollbackManager.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/RollbackManager.cpp) | layout resolution, save, restore, compare, hash |
+| [qoh99_game.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99_game.h) | region roles, the derived save set, pointer regions |
+| [StateProofDigest.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/StateProofDigest.h) | the block digest |
+| [test_state_proof_digest.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/tests/test_state_proof_digest.cpp) | digest properties and golden vectors |

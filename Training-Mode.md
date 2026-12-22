@@ -41,9 +41,9 @@ native game mechanics work is in [Training game mechanics](Training-Game-Mechani
 ## Hotkeys
 
 Training hotkeys are local control keys. They never enter the game's fight input and never appear in the input
-viewer. [TrainingTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingTypes.h) owns only the 16 semantic actions; the
+viewer. [TrainingTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingTypes.h) owns only the 16 semantic actions; the
 physical keys come from the shared mode controls
-([ModeControlPolicy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlPolicy.cpp)), which is also what the launcher's
+([ModeControlPolicy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlPolicy.cpp)), which is also what the launcher's
 Controls page edits, so the runtime defaults and the binding editor cannot drift apart. Every binding can be changed
 there. See [Input](Input).
 
@@ -961,20 +961,20 @@ Two slots are published together, because a mode can be running while an event f
 
 | File | Holds |
 |---|---|
-| [TrainingTypes.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingTypes.h) | Hotkey actions, setting enums and ranges, slot counts, status record |
-| [ModeControlPolicy.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/input/ModeControlPolicy.cpp) | Default key bindings for the training actions |
-| [TrainingInput.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingInput.h) | Hotkey edges, the input gate, reset modifier handling |
-| [TrainingHold.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingHold.h) | Pause, menu hold, frame-step credit, hold status text |
-| [TrainingDummy.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingDummy.h) | Stance, guard modes, the guard cycle, posture resolution |
-| [TrainingGuardTiming.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingGuardTiming.h) | Guard timing modes and window |
-| [TrainingRecovery.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingRecovery.h) | Recovery modes, delays, verdicts, stand-down reasons |
-| [TrainingContactPolicies.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingContactPolicies.h) | Faultless Defence, Blocking, critical and Reduce options |
-| [TrainingMacros.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingMacros.h) | Recording slots, pre-record, playback modes, facing policy |
-| [TrainingPositions.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingPositions.h) | Position presets and their geometry |
-| [TrainingResources.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingResources.h) | Refill, set, restore policies, EX charge and restore target |
-| [TrainingCombatTools.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingCombatTools.h) | Triggers, priorities, suppression reasons, frame advantage, gaps |
-| [TrainingActionCatalog.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingActionCatalog.h) | Per-character move list |
-| [TrainingHitboxOverlay.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingHitboxOverlay.h) | Box categories, colours, draw order, capacity |
-| [TrainingStatusMessage.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingStatusMessage.h) | HUD event, mode and tone definitions |
-| [TrainingGameIntegration.inl](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/training/TrainingGameIntegration.inl) | Hotkey dispatch, reset, resources, role routing, reversal timing |
-| [render_dx9_imgui.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/ddraw_wrapper/render_dx9_imgui.cpp) | The training menu: labels, tooltips, value lists |
+| [TrainingTypes.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingTypes.h) | Hotkey actions, setting enums and ranges, slot counts, status record |
+| [ModeControlPolicy.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/input/ModeControlPolicy.cpp) | Default key bindings for the training actions |
+| [TrainingInput.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingInput.h) | Hotkey edges, the input gate, reset modifier handling |
+| [TrainingHold.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingHold.h) | Pause, menu hold, frame-step credit, hold status text |
+| [TrainingDummy.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingDummy.h) | Stance, guard modes, the guard cycle, posture resolution |
+| [TrainingGuardTiming.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingGuardTiming.h) | Guard timing modes and window |
+| [TrainingRecovery.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingRecovery.h) | Recovery modes, delays, verdicts, stand-down reasons |
+| [TrainingContactPolicies.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingContactPolicies.h) | Faultless Defence, Blocking, critical and Reduce options |
+| [TrainingMacros.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingMacros.h) | Recording slots, pre-record, playback modes, facing policy |
+| [TrainingPositions.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingPositions.h) | Position presets and their geometry |
+| [TrainingResources.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingResources.h) | Refill, set, restore policies, EX charge and restore target |
+| [TrainingCombatTools.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingCombatTools.h) | Triggers, priorities, suppression reasons, frame advantage, gaps |
+| [TrainingActionCatalog.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingActionCatalog.h) | Per-character move list |
+| [TrainingHitboxOverlay.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingHitboxOverlay.h) | Box categories, colours, draw order, capacity |
+| [TrainingStatusMessage.h](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingStatusMessage.h) | HUD event, mode and tone definitions |
+| [TrainingGameIntegration.inl](https://github.com/Aquat1c/qohcaster/blob/main/src/training/TrainingGameIntegration.inl) | Hotkey dispatch, reset, resources, role routing, reversal timing |
+| [render_dx9_imgui.cpp](https://github.com/Aquat1c/qohcaster/blob/main/ddraw_wrapper/render_dx9_imgui.cpp) | The training menu: labels, tooltips, value lists |

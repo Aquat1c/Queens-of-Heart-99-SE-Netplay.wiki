@@ -1,6 +1,6 @@
 # Player link
 
-The player link is the in-game UDP link between the two game processes. [NetplayCore.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/NetplayCore.h) holds its state. The message layouts are on [Wire protocol](Wire-Protocol); the rollback session that produces and consumes the inputs is on [Rollback and pacing](Rollback-and-Pacing).
+The player link is the in-game UDP link between the two game processes. [NetplayCore.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/NetplayCore.h) holds its state. The message layouts are on [Wire protocol](Wire-Protocol); the rollback session that produces and consumes the inputs is on [Rollback and pacing](Rollback-and-Pacing).
 
 ## Shape
 
@@ -49,7 +49,7 @@ These are independent datagrams appended to one outbound list, so nothing blocks
 
 - Local submissions are immutable and sequential, starting at the configured first input frame. A repeated identical submission is harmless.
 - Every Inputs packet carries a 30-frame window, a cumulative acknowledgement, the sender's simulation frontier, the pressure report and the lateness value. The window makes the stream survive loss without a retransmission protocol; unacknowledged input is resent every 50 ms, including while the sender is held, which keeps the peer's freshness window alive.
-- The lateness value is an int16 in 1/256 frame units, with -32768 meaning "none". The core sends the value last given to `setLocalLateness` (none until one is set) and keeps the peer's newest value, taken together with its pressure report, for `takePeerLateness`. [InputLatenessEstimator.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/InputLatenessEstimator.h) defines the measurement: the lower quartile of recent samples of the local frame head minus the peer's frame head at receive time. The transport feeds it the simulation frontier on both sides: the local one at each `netSetSimulationFrame`, the peer's from the `simFrontier` of each accepted Inputs packet. It stamps the outgoing value before every outbound poll and takes the peer's value after every accepted Inputs packet. See [Game policies](Game-Policies#input-lateness-time-sync).
+- The lateness value is an int16 in 1/256 frame units, with -32768 meaning "none". The core sends the value last given to `setLocalLateness` (none until one is set) and keeps the peer's newest value, taken together with its pressure report, for `takePeerLateness`. [InputLatenessEstimator.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/InputLatenessEstimator.h) defines the measurement: the lower quartile of recent samples of the local frame head minus the peer's frame head at receive time. The transport feeds it the simulation frontier on both sides: the local one at each `netSetSimulationFrame`, the peer's from the `simFrontier` of each accepted Inputs packet. It stamps the outgoing value before every outbound poll and takes the peer's value after every accepted Inputs packet. See [Game policies](Game-Policies#input-lateness-time-sync).
 - On receive, every advertised frame is checked before any acknowledgement or ring state is touched.
 - Locally queued data cannot be acknowledged until it has appeared in an outbound datagram. A reordered stale cumulative acknowledgement is valid but cannot move the frontier back.
 - Acknowledgements are sent immediately when new data arrives, and they carry the sender's own unacknowledged window. A duplicate data packet may mean our acknowledgement was lost, but it is re-acknowledged only on the normal reliability timer. Acknowledging every duplicate at once makes the two peers echo their unacknowledged windows at pump cadence.
@@ -115,5 +115,5 @@ The core's own Ping and Pong give a single latest millisecond sample and livenes
 
 | File | Holds |
 |---|---|
-| [NetplayCore.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/NetplayCore.h), [NetplayCore.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/NetplayCore.cpp) | link state machine |
-| [test_core.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_core.cpp), [test_udp_loopback.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_udp_loopback.cpp) | tests |
+| [NetplayCore.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/NetplayCore.h), [NetplayCore.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/NetplayCore.cpp) | link state machine |
+| [test_core.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_core.cpp), [test_udp_loopback.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_udp_loopback.cpp) | tests |

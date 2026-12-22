@@ -26,7 +26,7 @@ The direct QSP wire version and the QSP4 connected-set schema are separate numbe
 
 ## Direct protocol (QSP)
 
-Files: [SpectatorProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorProtocol.h), [SpectatorProtocol.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorProtocol.cpp).
+Files: [SpectatorProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorProtocol.h), [SpectatorProtocol.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorProtocol.cpp).
 
 ### Versions
 
@@ -230,7 +230,7 @@ Types 12 and 13 are reserved. The datagram codec still validates their payload s
 
 ## Archive
 
-Files: [SpectatorArchive.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorArchive.h), [SpectatorArchive.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorArchive.cpp).
+Files: [SpectatorArchive.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorArchive.h), [SpectatorArchive.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorArchive.cpp).
 
 The archive is a thread-safe, immutable store of atomic P1+P2 confirmed records. Viewer state never takes part in publication.
 
@@ -275,7 +275,7 @@ Every allocation on the publishing path is no-throw. Container growth is the one
 
 ## Admission grants
 
-Files: [SpectatorGrant.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorGrant.h), [SpectatorGrant.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorGrant.cpp).
+Files: [SpectatorGrant.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorGrant.h), [SpectatorGrant.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorGrant.cpp).
 
 The shared session cookie is a capability, not admission control. Anyone who reaches the host can read it, it cannot be revoked per viewer, and one holder can occupy every slot. A grant is a short-lived, authenticated, single-viewer admission token.
 
@@ -303,7 +303,7 @@ Topology grants are a separate mechanism; see [Spectator topology](Spectator-Top
 
 ## Relay adapter
 
-Files: [SpectatorRelayAdapter.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorRelayAdapter.h), [SpectatorRelayAdapter.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorRelayAdapter.cpp).
+Files: [SpectatorRelayAdapter.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorRelayAdapter.h), [SpectatorRelayAdapter.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorRelayAdapter.cpp).
 
 The relay never forwards a bare QSP datagram. Each one travels inside the fixed spectator frame header defined by the relay protocol. The adapter is the one codec and the one set of binding checks, shared by the caster preflight and the injected runtime. Direct spectator traffic does not use it: with the adapter disabled, datagrams are copied byte for byte.
 
@@ -327,7 +327,7 @@ The relay never forwards a bare QSP datagram. Each one travels inside the fixed 
 
 ## Connected-set format (QSP4)
 
-Files: [SpectatorProtocolV4.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorProtocolV4.h), [SpectatorProtocolV4.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorProtocolV4.cpp), [SpectatorConnectedArchiveV4.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorConnectedArchiveV4.h), [SpectatorConnectedArchiveV4.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorConnectedArchiveV4.cpp), [SpectatorConnectedSessionV4.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorConnectedSessionV4.h), [SpectatorConnectedSessionV4.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/SpectatorConnectedSessionV4.cpp).
+Files: [SpectatorProtocolV4.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorProtocolV4.h), [SpectatorProtocolV4.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorProtocolV4.cpp), [SpectatorConnectedArchiveV4.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorConnectedArchiveV4.h), [SpectatorConnectedArchiveV4.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorConnectedArchiveV4.cpp), [SpectatorConnectedSessionV4.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorConnectedSessionV4.h), [SpectatorConnectedSessionV4.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/SpectatorConnectedSessionV4.cpp).
 
 The direct stream is a connected-set input stream. QSP4 adds an independent per-game replay lens without turning a connected set into one replay file. All QSP4 structures are decoded models.
 
@@ -387,7 +387,7 @@ Fragments (`Q4FR`) use strict fixed-size framing for UDP-sized packets. The asse
 
 ## Resilient control protocol (QSR)
 
-Files: [ResilientSpectatorProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/ResilientSpectatorProtocol.h), [ResilientSpectatorProtocol.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/ResilientSpectatorProtocol.cpp).
+Files: [ResilientSpectatorProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/ResilientSpectatorProtocol.h), [ResilientSpectatorProtocol.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/ResilientSpectatorProtocol.cpp).
 
 QSR is the versioned, bounded control plane of the resilient spectator topology. It is separate from QSP on purpose: a legacy QSP peer has no resilient-topology attestation and must not be read as a resilient node because it shares a UDP socket. This section covers the wire only. What the authority and nodes do with it is on [Spectator topology](Spectator-Topology).
 
@@ -527,7 +527,7 @@ A recipient acts only when the complete commit matches its retained activation e
 
 ## Tests
 
-- [test_spectator.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/tests/test_spectator.cpp): direct protocol codec, sequence window, handshake, repair, terminal proof, migration, detach, bounded archive, set events, reserved message types.
-- [test_spectator_v4.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/tests/test_spectator_v4.cpp) and [SpectatorV4TestFixtures.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/spectator/tests/SpectatorV4TestFixtures.h): QSP4 codec, descriptor schemas, palettes, connected archive and session.
+- [test_spectator.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/tests/test_spectator.cpp): direct protocol codec, sequence window, handshake, repair, terminal proof, migration, detach, bounded archive, set events, reserved message types.
+- [test_spectator_v4.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/tests/test_spectator_v4.cpp) and [SpectatorV4TestFixtures.h](https://github.com/Aquat1c/qohcaster/blob/main/src/spectator/tests/SpectatorV4TestFixtures.h): QSP4 codec, descriptor schemas, palettes, connected archive and session.
 
 Test records use distinct P1 and P2 input words that stay inside the canonical mask. The fixture's post-tail state deliberately differs from the next record's pre-state hash.

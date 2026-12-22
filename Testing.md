@@ -1,6 +1,6 @@
 # Testing
 
-All tests are registered with CTest from [CMakeLists.txt](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/CMakeLists.txt). `qoh99_re` and `ddraw_wrapper` register their own tests from their own CMake files, and both are added as subdirectories, so one build tree runs everything.
+All tests are registered with CTest from [CMakeLists.txt](https://github.com/Aquat1c/qohcaster/blob/main/CMakeLists.txt). `qoh99_re` and `ddraw_wrapper` register their own tests from their own CMake files, and both are added as subdirectories, so one build tree runs everything.
 
 Test binaries link the static C runtime, and the ones that share code with the DLL are built 32-bit like the artifacts that load beside the game.
 
@@ -23,9 +23,9 @@ Names are the CTest names.
 
 | CTest name | Binary | Scope |
 | --- | --- | --- |
-| `qoh99_logging` | `qoh99_log_tests` | Log file behaviour across processes ([LogTests.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/LogTests.cpp)). |
-| `qoh99_caster_selftests` | `qoh99caster --tests` | Transport tests compiled into the caster ([Tests.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/Tests.cpp)). See below. |
-| `qoh99_production_surface` | `qoh99_production_tests` | The DLL surface against the RE model, plus the source pins ([production/](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/tree/main/src/tests/production)). See below. |
+| `qoh99_logging` | `qoh99_log_tests` | Log file behaviour across processes ([LogTests.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/LogTests.cpp)). |
+| `qoh99_caster_selftests` | `qoh99caster --tests` | Transport tests compiled into the caster ([Tests.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/Tests.cpp)). See below. |
+| `qoh99_production_surface` | `qoh99_production_tests` | The DLL surface against the RE model, plus the source pins ([production/](https://github.com/Aquat1c/qohcaster/tree/main/src/tests/production)). See below. |
 | `qoh99_training_core` | `qoh99_training_tests` | The pure training engine. |
 | `qoh99_rollback_layer` | `qoh99_rollback_tests` | Savestate profile, sync hash, rollback runtime. |
 | `qoh99_network_p0` | `qoh99_network_tests` | The broad netplay suite. Needs the executable fixtures. |
@@ -62,8 +62,8 @@ A live lane starts real game processes. The lanes are registered only when all o
 
 If any condition fails the lanes are not registered at all. CTest then reports a green run that contains no live test. Check the test count, or run `ctest -N -L live`, before trusting a result.
 
-- `qoh99_game_e2e_*` lanes run [live_game_e2e.py](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/live_game_e2e.py): two casters and two physically separate game copies for 300 gameplay ticks, over a named route and config variant, optionally with a spectator.
-- `qoh99_training_live_e2e` runs [live_training_e2e.py](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/live_training_e2e.py): one process, Release artifacts only.
+- `qoh99_game_e2e_*` lanes run [live_game_e2e.py](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/live_game_e2e.py): two casters and two physically separate game copies for 300 gameplay ticks, over a named route and config variant, optionally with a spectator.
+- `qoh99_training_live_e2e` runs [live_training_e2e.py](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/live_training_e2e.py): one process, Release artifacts only.
 - `qoh99_game_e2e_dist_*` lanes place one role on a second machine. They register only when `QOH99_LIVE_GAME_REMOTE_HOST` and `QOH99_LIVE_GAME_CONTROLLER_ADDRESS` are both set. Two processes on one machine share one clock, so only these lanes can exercise clock drift and the rollback balance controller.
 
 All live lanes carry the labels `live;e2e;game` (plus `training`, `spectator;caster` or `distributed`), run serially and share the `qoh99_live_game` resource lock. Game copies, casters and logs stay under the build tree. A passing run keeps its reports and logs and removes the disposable game copy.
@@ -72,7 +72,7 @@ Live harness assertions read session logs. A check that reads an empty text pass
 
 ## The caster self-tests
 
-[Tests.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/Tests.cpp) is compiled into the caster and run with `qoh99caster --tests`. It covers transport tests: UDP and TCP sockets on loopback, message framing with CRC, reliable in-order delivery under drops, keep-alive timeout and timer sanity. It also holds static tests of the address registry, input packing, the scene state machine, the Controls page text, session log retention, the wave loudness helper and the translation lookup.
+[Tests.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/Tests.cpp) is compiled into the caster and run with `qoh99caster --tests`. It covers transport tests: UDP and TCP sockets on loopback, message framing with CRC, reliable in-order delivery under drops, keep-alive timeout and timer sanity. It also holds static tests of the address registry, input packing, the scene state machine, the Controls page text, session log retention, the wave loudness helper and the translation lookup.
 
 The reliable-channel tests wire two channels through a queue that a `pump()` call drains, so acknowledgements never arrive re-entrantly. A drop mask selects which outgoing datagrams are lost: bit n drops that side's nth datagram, counting retransmits.
 
@@ -84,16 +84,16 @@ Tests that change the UI language restore it before returning, so state does not
 
 | File | Scope |
 | --- | --- |
-| [test_production_addresses.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_addresses.cpp) | Address aliases equal the RE model. A sweep of `src/` for bare code addresses. Wording of player-facing failure text. |
-| [test_production_regions.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_regions.cpp) | The save set is derived from the region catalog; which regions are hashed, restored or left alone. |
-| [test_production_phase.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_phase.cpp) | Rollback eligibility by scene, launch and IPC validation, spectator wait and catch-up policies, config and audio determinism, many pins. |
-| [test_production_frame_step.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_frame_step.cpp) | A host-side mirror of the self-test compare and skip rule. |
-| [test_production_parity.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_parity.cpp) | The rollback manager and the savestate profile resolve the same regions and hash the same way. |
-| [test_production_ai.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_ai.cpp) | AI engine state is classified as gameplay and hashed. |
-| [test_production_native_ko.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_native_ko.cpp) | Pins on the test-only KO fallback. |
-| [test_production_direct_boot.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_direct_boot.cpp) | Pins on the direct-boot path, plus the executable half of the formation contract. |
-| [test_production_training.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/test_production_training.cpp) | Training ABI and IPC checks, and the bulk of the pins on the training runtime and the wrapper menus. |
-| [ProductionSourceSupport.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/ProductionSourceSupport.h) | The shared source readers and pin helpers. |
+| [test_production_addresses.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_addresses.cpp) | Address aliases equal the RE model. A sweep of `src/` for bare code addresses. Wording of player-facing failure text. |
+| [test_production_regions.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_regions.cpp) | The save set is derived from the region catalog; which regions are hashed, restored or left alone. |
+| [test_production_phase.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_phase.cpp) | Rollback eligibility by scene, launch and IPC validation, spectator wait and catch-up policies, config and audio determinism, many pins. |
+| [test_production_frame_step.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_frame_step.cpp) | A host-side mirror of the self-test compare and skip rule. |
+| [test_production_parity.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_parity.cpp) | The rollback manager and the savestate profile resolve the same regions and hash the same way. |
+| [test_production_ai.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_ai.cpp) | AI engine state is classified as gameplay and hashed. |
+| [test_production_native_ko.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_native_ko.cpp) | Pins on the test-only KO fallback. |
+| [test_production_direct_boot.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_direct_boot.cpp) | Pins on the direct-boot path, plus the executable half of the formation contract. |
+| [test_production_training.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/test_production_training.cpp) | Training ABI and IPC checks, and the bulk of the pins on the training runtime and the wrapper menus. |
+| [ProductionSourceSupport.h](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/ProductionSourceSupport.h) | The shared source readers and pin helpers. |
 
 ### The address sweep
 
@@ -122,7 +122,7 @@ Much of the mod runs only inside the injected 32-bit game or the wrapper: hooks,
 
 ### How a pin is written
 
-The helpers live in [ProductionSourceSupport.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/tests/production/ProductionSourceSupport.h), in namespace `prodsrc`. Every test file reads sources through them.
+The helpers live in [ProductionSourceSupport.h](https://github.com/Aquat1c/qohcaster/blob/main/src/tests/production/ProductionSourceSupport.h), in namespace `prodsrc`. Every test file reads sources through them.
 
 - The project root comes from the `QOH99_PRODUCTION_SOURCE_ROOT` compile definition that CMake sets on the test target.
 - `readProjectSource` and `readWorkspaceSource` load a file, remove carriage returns and, for C and C++ files, remove comments. Markers are written with `\n`; without the normalisation a checkout with CRLF line endings yields empty slices.
@@ -160,7 +160,7 @@ The helpers live in [ProductionSourceSupport.h](https://github.com/Aquat1c/Queen
 
 ## Fixtures and `QOH99_RE_EVIDENCE_ROOT`
 
-`qoh99_runtime_profiles` and parts of `qoh99_network_p0` hash the two real game executables. They are found through the environment variable `QOH99_RE_EVIDENCE_ROOT`, read at test run time by [RuntimeExecutableFixtures.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/RuntimeExecutableFixtures.h). The directory must contain:
+`qoh99_runtime_profiles` and parts of `qoh99_network_p0` hash the two real game executables. They are found through the environment variable `QOH99_RE_EVIDENCE_ROOT`, read at test run time by [RuntimeExecutableFixtures.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/RuntimeExecutableFixtures.h). The directory must contain:
 
 ```
 <root>/november/qoh99.exe

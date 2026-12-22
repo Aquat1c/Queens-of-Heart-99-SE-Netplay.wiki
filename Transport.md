@@ -1,6 +1,6 @@
 # Transport
 
-This page describes the in-game link: the UDP pump inside the injected DLL that carries the player protocol and the spectator protocol while the game runs. The code is [DPlayTransport.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DPlayTransport.cpp) and [DPlayTransport.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DPlayTransport.h). The file name is historical: the first version replaced the game's DirectPlay wire.
+This page describes the in-game link: the UDP pump inside the injected DLL that carries the player protocol and the spectator protocol while the game runs. The code is [DPlayTransport.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DPlayTransport.cpp) and [DPlayTransport.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DPlayTransport.h). The file name is historical: the first version replaced the game's DirectPlay wire.
 
 What the link carries is on other pages: packet layouts in [Wire protocol](Wire-Protocol), the player link's state machine in [Player link](Player-Link), the route estimator and hole punching in [Networking and NAT](Networking-and-NAT), the spectator protocol in [Spectating](Spectating) and [Spectator protocol](Spectator-Protocol), the sidecar in [Spectator sidecar](Spectator-Sidecar) and the tree topology in [Spectator topology](Spectator-Topology). This page covers the adapter between those and the game process.
 
@@ -215,5 +215,5 @@ An exact opt-in for the live end-to-end lanes inserts a packet shim below the pl
 
 | File | Holds |
 | --- | --- |
-| [DPlayTransport.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DPlayTransport.h) | the API, ping and diagnostics structs, the domain gate, the parent-route gate |
-| [DPlayTransport.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/game/DPlayTransport.cpp) | sockets, the pump, the route sampler, title, spectator adapters, test shim |
+| [DPlayTransport.h](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DPlayTransport.h) | the API, ping and diagnostics structs, the domain gate, the parent-route gate |
+| [DPlayTransport.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/game/DPlayTransport.cpp) | sockets, the pump, the route sampler, title, spectator adapters, test shim |

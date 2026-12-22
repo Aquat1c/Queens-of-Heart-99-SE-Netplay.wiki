@@ -1,6 +1,6 @@
 # Hooks and patches
 
-The injected DLL changes the game in two ways: inline detours (MinHook) on byte-verified functions inside the game image, and patches of the game executable's own import slots for anything that lives in a system DLL. This page lists what is hooked and why, the order in which the set is installed, and the guards that refuse an unknown image. The code is in [GameHooks.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/GameHooks.cpp). Behaviour behind the hooks is on [Game runtime](Game-Runtime).
+The injected DLL changes the game in two ways: inline detours (MinHook) on byte-verified functions inside the game image, and patches of the game executable's own import slots for anything that lives in a system DLL. This page lists what is hooked and why, the order in which the set is installed, and the guards that refuse an unknown image. The code is in [GameHooks.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/GameHooks.cpp). Behaviour behind the hooks is on [Game runtime](Game-Runtime).
 
 Hooks are installed in both qualified builds. A site whose address is the same in both is named by a fixed constant; a site that moves between builds is looked up in the native-symbol table under the running build's column. See [Game builds and addresses](Game-Builds-and-Addresses).
 

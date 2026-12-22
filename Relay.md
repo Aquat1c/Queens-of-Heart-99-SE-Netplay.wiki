@@ -14,9 +14,9 @@ qoh99caster relay [--bind IPV4] [--port N] [service options]
 
 The layers:
 
-- [RelayService.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayService.h) is the whole service: configuration, socket ownership, room and lane state, the pump, rate limits, logging and metrics. It owns no process-level behaviour: no `main`, no `exit`, no console handler.
-- [RelayServiceVerb.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServiceVerb.h) is the process front end: command-line parsing, stop handling (Ctrl+C, Ctrl+Break, console close) and the exit code. It installs the handler, drains within the drain budget, and removes the handler before returning.
-- [RelayServerCore.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServerCore.h) holds socket-free policy helpers: datagram inspectors, constant-time token comparison and the token bucket.
+- [RelayService.h](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayService.h) is the whole service: configuration, socket ownership, room and lane state, the pump, rate limits, logging and metrics. It owns no process-level behaviour: no `main`, no `exit`, no console handler.
+- [RelayServiceVerb.h](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServiceVerb.h) is the process front end: command-line parsing, stop handling (Ctrl+C, Ctrl+Break, console close) and the exit code. It installs the handler, drains within the drain budget, and removes the handler before returning.
+- [RelayServerCore.h](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServerCore.h) holds socket-free policy helpers: datagram inspectors, constant-time token comparison and the token bucket.
 
 ### Exit codes
 
@@ -70,7 +70,7 @@ A datagram can never cross lanes: each lane's inspector rejects the other lanes'
 - A version 1 Hello may name the spectator domain, but that reserved field is not the spectator lane. It is rejected, so an old client cannot believe it obtained spectator service.
 - An Accepted host welcome also carries two extra capabilities, nonzero only there: the spectator registration token for the host's dedicated spectator socket, and the viewer access token for public viewers.
 
-On the client side ([RelayClient.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayClient.h)), `RelayPairClient` connects, sends exactly one Hello and pumps at most one TCP frame per poll. Once it reports Ready it never touches the connection again, so a peer frame that arrived coalesced behind the Welcome stays buffered for the caller. The helpers never own or read-loop either socket: the launcher keeps the UDP socket that is later duplicated into the game and keeps sole control of the TCP stream after pairing.
+On the client side ([RelayClient.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayClient.h)), `RelayPairClient` connects, sends exactly one Hello and pumps at most one TCP frame per poll. Once it reports Ready it never touches the connection again, so a peer frame that arrived coalesced behind the Welcome stays buffered for the caller. The helpers never own or read-loop either socket: the launcher keeps the UDP socket that is later duplicated into the game and keeps sole control of the TCP stream after pairing.
 
 ### Room ids
 
@@ -182,7 +182,7 @@ Elapsed time is computed so it cannot wrap. A service turn captures the time onc
 
 ## Record families
 
-[RelayProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayProtocol.h) is the socket-independent codec. Every integer is little-endian. No object layout, socket address or handle crosses the wire. The magic spells `QRL1` and the common header is 8 bytes. The 16-bit version selects an independently versioned family, each with a disjoint kind space:
+[RelayProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayProtocol.h) is the socket-independent codec. Every integer is little-endian. No object layout, socket address or handle crosses the wire. The magic spells `QRL1` and the common header is 8 bytes. The 16-bit version selects an independently versioned family, each with a disjoint kind space:
 
 | Family | Version | Kinds | Record sizes (bytes) |
 |---|---|---|---|
@@ -203,10 +203,10 @@ Elapsed time is computed so it cannot wrap. A service turn captures the time onc
 
 | File | Holds |
 |---|---|
-| [RelayService.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayService.h), [RelayService.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayService.cpp) | the service |
-| [RelayServiceVerb.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServiceVerb.h), [RelayServiceVerb.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServiceVerb.cpp) | option parsing, stop handling, exit code |
-| [RelayServerCore.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServerCore.h), [RelayServerCore.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServerCore.cpp) | datagram inspectors, token bucket |
-| [RelayServer.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/relay/RelayServer.cpp) | the deprecated standalone shim |
-| [RelayProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayProtocol.h), [RelayProtocol.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayProtocol.cpp) | record codec |
-| [RelayClient.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayClient.h), [RelayClient.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayClient.cpp) | pairing and UDP registration clients |
-| [relay/tests](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/tree/main/src/relay/tests) | service and core tests, live smoke scripts |
+| [RelayService.h](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayService.h), [RelayService.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayService.cpp) | the service |
+| [RelayServiceVerb.h](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServiceVerb.h), [RelayServiceVerb.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServiceVerb.cpp) | option parsing, stop handling, exit code |
+| [RelayServerCore.h](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServerCore.h), [RelayServerCore.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServerCore.cpp) | datagram inspectors, token bucket |
+| [RelayServer.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/relay/RelayServer.cpp) | the deprecated standalone shim |
+| [RelayProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayProtocol.h), [RelayProtocol.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayProtocol.cpp) | record codec |
+| [RelayClient.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayClient.h), [RelayClient.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayClient.cpp) | pairing and UDP registration clients |
+| [relay/tests](https://github.com/Aquat1c/qohcaster/tree/main/src/relay/tests) | service and core tests, live smoke scripts |

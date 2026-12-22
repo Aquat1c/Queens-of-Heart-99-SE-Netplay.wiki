@@ -4,10 +4,10 @@ The project speaks four separate wire formats. Each has its own magic, so a data
 
 | Format | Magic | Version | Used for | Defined in |
 |---|---|---|---|---|
-| Control | `Q99N` | `kProtocolVersion` 21 | the pre-game handshake between two casters | [Protocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Protocol.h) |
-| Player link | `QNP5` | `kVersion` 15 | the in-game link between two game processes | [WireProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/WireProtocol.h) |
-| Relay | `QRL1` | per record family | the relay service | [RelayProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/RelayProtocol.h), see [Relay](Relay) |
-| Hole punch | none | none | the public punch helper | [Autopunch.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Autopunch.h), see [Networking and NAT](Networking-and-NAT) |
+| Control | `Q99N` | `kProtocolVersion` 21 | the pre-game handshake between two casters | [Protocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Protocol.h) |
+| Player link | `QNP5` | `kVersion` 15 | the in-game link between two game processes | [WireProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/WireProtocol.h) |
+| Relay | `QRL1` | per record family | the relay service | [RelayProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/RelayProtocol.h), see [Relay](Relay) |
+| Hole punch | none | none | the public punch helper | [Autopunch.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Autopunch.h), see [Networking and NAT](Networking-and-NAT) |
 
 The spectator protocol has its own magic and its own credential and can never authenticate to the player protocol. It is documented with the spectator code.
 
@@ -167,7 +167,7 @@ Rules for the report:
 
 Ready carries the gameplay and cosmetic seeds, the selector, flags, a bootstrap hash and the four match settings. It is repeated until each side has explicitly acknowledged the other's immutable startup state (`kReadyAcknowledgesPeer`), which prevents a one-sided start when the final Ready is lost. The bootstrap hash is a fingerprint of the exact deterministic frontend barrier; peers must agree on it before either enters the canonical timeline. A Ready with a zero bootstrap proof is refused by the relay's strict pass.
 
-The four match settings are bounded by [MatchConfig.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/MatchConfig.h). No peer-provided value is written into game memory unless the original executable's own UI or state machine can produce it:
+The four match settings are bounded by [MatchConfig.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/MatchConfig.h). No peer-provided value is written into game memory unless the original executable's own UI or state machine can produce it:
 
 | Field | Legal values |
 |---|---|
@@ -245,7 +245,7 @@ Wire kind and size bounds for the relay are on [Relay](Relay). When a kind domai
 
 | File | Holds |
 |---|---|
-| [Protocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/Protocol.h) | control protocol structs, message types, framing, CRC |
-| [WireProtocol.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/WireProtocol.h), [WireProtocol.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/WireProtocol.cpp) | player-link codec |
-| [MatchConfig.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/MatchConfig.h) | match-setting bounds |
-| [test_wire.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_wire.cpp) | player-link codec tests |
+| [Protocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/Protocol.h) | control protocol structs, message types, framing, CRC |
+| [WireProtocol.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/WireProtocol.h), [WireProtocol.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/WireProtocol.cpp) | player-link codec |
+| [MatchConfig.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/MatchConfig.h) | match-setting bounds |
+| [test_wire.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_wire.cpp) | player-link codec tests |

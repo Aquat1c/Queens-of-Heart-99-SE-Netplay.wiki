@@ -16,7 +16,7 @@ This page covers how the two tuning values of a netplay session, input delay and
 
 The canonical simulation rate is 60.60 Hz, kept as the exact rational 6060/100 so the budget math is integer-only and identical on both peers. The pacing owner computes the frame period from the performance counter frequency as `(frequency * 10) / 606` ticks, which is 165016 ticks at a 10 MHz counter.
 
-Frame numbers are 32-bit serial numbers. [FrameArithmetic.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/FrameArithmetic.h) provides wrap-safe comparison (`frameAfter`, forward distance, signed lead) within half the serial space. Raw unsigned subtraction must not be used to compare frames that may straddle the wrap or where either side may be ahead.
+Frame numbers are 32-bit serial numbers. [FrameArithmetic.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/FrameArithmetic.h) provides wrap-safe comparison (`frameAfter`, forward distance, signed lead) within half the serial space. Raw unsigned subtraction must not be used to compare frames that may straddle the wrap or where either side may be ahead.
 
 ## Directional coverage
 
@@ -112,13 +112,13 @@ Details:
 
 ## Tuning provenance
 
-[ConfigurationProvenance.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/ConfigurationProvenance.h) records how the two tuning values reached a process. It is separate from compatibility and content identity: an identity says which deterministic contract is requested, not who chose a delay or rollback value.
+[ConfigurationProvenance.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/ConfigurationProvenance.h) records how the two tuning values reached a process. It is separate from compatibility and content identity: an identity says which deterministic contract is requested, not who chose a delay or rollback value.
 
 A value has a stage: Unknown, Default, ProvisionalRecommendation, LocallySelected, CasterAdvertised, SessionCommitted, IpcDelivered, RuntimeApplied, PeerAdvertised, PeerRuntimeAttested. `PeerAdvertised` and `CasterAdvertised` mean a value was received over the control path; neither means the peer's runtime applied it. A peer advertisement can never transition directly to `RuntimeApplied`: that statement is valid only for this process's own assignment. Peer-runtime attestation stays Unknown; no unauthenticated source may claim that this process observed a peer applying a value.
 
 ## The rollback session
 
-[RollbackSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RollbackSession.h) is socket-free and owns no game memory, rendering or audio. It decides which canonical inputs a simulation frame consumes and when the caller must stall or restore and replay. The game adapter and the deterministic soak harness run the same class.
+[RollbackSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RollbackSession.h) is socket-free and owns no game memory, rendering or audio. It decides which canonical inputs a simulation frame consumes and when the caller must stall or restore and replay. The game adapter and the deterministic soak harness run the same class.
 
 ### Inputs
 
@@ -204,7 +204,7 @@ The `rollback/` directory holds the local-runtime rollback mechanics. It consume
 
 ### Savestate profile
 
-[SavestateProfile.hpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/SavestateProfile.hpp) builds the capture set from the model's `GameplayRegionCatalog`:
+[SavestateProfile.hpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/SavestateProfile.hpp) builds the capture set from the model's `GameplayRegionCatalog`:
 
 - DeterministicGameplay regions are captured, restored and included in the gameplay hash.
 - Non-nested RenderCosmetic regions are captured for render consistency and hashed only in the render profile.
@@ -221,7 +221,7 @@ Rules:
 
 ### Sync hash
 
-[SyncHash.hpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/SyncHash.hpp) hashes three profiles:
+[SyncHash.hpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/SyncHash.hpp) hashes three profiles:
 
 - GameplaySync: gameplay regions plus command-history children. It must be zero-diff across a save, tick, restore, replay pass.
 - RenderCosmetic: cosmetic regions; may legally differ during replay.
@@ -231,17 +231,17 @@ Wall-clock and pacing state is never captured, so it is never hashed. A child's 
 
 ### Rollback runtime
 
-[RollbackRuntime.hpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/RollbackRuntime.hpp) is the local facade: save state per frame into a ring, restore and replay K frames with a deterministic input override, and suppress rendering and sound effects during replay through RAII gates. The input override must stay inactive outside match gameplay. A replay stops the moment the simulation leaves gameplay and never re-simulates the frame that leaves it.
+[RollbackRuntime.hpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/RollbackRuntime.hpp) is the local facade: save state per frame into a ring, restore and replay K frames with a deterministic input override, and suppress rendering and sound effects during replay through RAII gates. The input override must stay inactive outside match gameplay. A replay stops the moment the simulation leaves gameplay and never re-simulates the frame that leaves it.
 
 ## Files
 
 | File | Holds |
 |---|---|
-| [PacingBudget.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/PacingBudget.h) | coverage math, margin, classification, floors, presets, balanced curve |
-| [FrameArithmetic.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/net/FrameArithmetic.h) | wrap-safe frame comparison |
-| [RollbackSession.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RollbackSession.h), [RollbackSession.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/RollbackSession.cpp) | prediction, correction, capture, production, delay and window changes |
-| [ConfigurationProvenance.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/ConfigurationProvenance.h) | how a tuning value reached this process |
-| [SavestateProfile.hpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/SavestateProfile.hpp), [SavestateProfile.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/SavestateProfile.cpp) | capture set, save, restore, diff |
-| [SyncHash.hpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/SyncHash.hpp), [SyncHash.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/SyncHash.cpp) | split-profile state hashing |
-| [RollbackRuntime.hpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/RollbackRuntime.hpp), [RollbackRuntime.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/rollback/RollbackRuntime.cpp) | local save, restore, replay facade |
-| [test_pacing_budget.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_pacing_budget.cpp), [test_rollback_session.cpp](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/netplay/tests/test_rollback_session.cpp) | unit tests |
+| [PacingBudget.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/PacingBudget.h) | coverage math, margin, classification, floors, presets, balanced curve |
+| [FrameArithmetic.h](https://github.com/Aquat1c/qohcaster/blob/main/src/net/FrameArithmetic.h) | wrap-safe frame comparison |
+| [RollbackSession.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RollbackSession.h), [RollbackSession.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/RollbackSession.cpp) | prediction, correction, capture, production, delay and window changes |
+| [ConfigurationProvenance.h](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/ConfigurationProvenance.h) | how a tuning value reached this process |
+| [SavestateProfile.hpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/SavestateProfile.hpp), [SavestateProfile.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/SavestateProfile.cpp) | capture set, save, restore, diff |
+| [SyncHash.hpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/SyncHash.hpp), [SyncHash.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/SyncHash.cpp) | split-profile state hashing |
+| [RollbackRuntime.hpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/RollbackRuntime.hpp), [RollbackRuntime.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/rollback/RollbackRuntime.cpp) | local save, restore, replay facade |
+| [test_pacing_budget.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_pacing_budget.cpp), [test_rollback_session.cpp](https://github.com/Aquat1c/qohcaster/blob/main/src/netplay/tests/test_rollback_session.cpp) | unit tests |

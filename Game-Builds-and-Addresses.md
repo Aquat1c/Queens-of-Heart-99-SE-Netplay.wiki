@@ -2,7 +2,7 @@
 
 This page describes how the injected DLL knows which game executable it is running in and where its functions and data are. Detection of the executable file, the attested variant and launch admission are on [Content and compatibility](Content-and-Compatibility#game-builds); this page covers the in-process side.
 
-The address tables themselves live in [qoh99_manifest.toml](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/qoh99_re/model/qoh99_manifest.toml) and the generated headers under `qoh99_re/include/qoh99/generated/`: `BuildProfiles.hpp`, `FunctionCatalog.hpp`, `NativeSymbolCatalog.hpp`, `AddressConstants.hpp`, `GameplayRegions.hpp`.
+The address tables themselves live in [qoh99_manifest.toml](https://github.com/Aquat1c/qohcaster/blob/main/qoh99_re/model/qoh99_manifest.toml) and the generated headers under `qoh99_re/include/qoh99/generated/`: `BuildProfiles.hpp`, `FunctionCatalog.hpp`, `NativeSymbolCatalog.hpp`, `AddressConstants.hpp`, `GameplayRegions.hpp`.
 
 ## The executable
 
@@ -25,9 +25,9 @@ The generated model is the only address and profile table. Production code does 
 
 | Header | Role |
 | --- | --- |
-| [qoh99_game.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99_game.h) | the lean game surface for the netplay module: aliases of model addresses for the frame dispatcher, input word, key state, scene and match substate, arena blocks, fighters, RNG, life, score and the vanilla network globals; region roles; the derived savestate region list |
-| [RuntimeProfileRegistry.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/RuntimeProfileRegistry.h) | selection state and function resolution for the running build |
-| [qoh99_build_se.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99_build_se.h) | `verifyCodeBytes`, the byte comparison used before hooking |
+| [qoh99_game.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99_game.h) | the lean game surface for the netplay module: aliases of model addresses for the frame dispatcher, input word, key state, scene and match substate, arena blocks, fighters, RNG, life, score and the vanilla network globals; region roles; the derived savestate region list |
+| [RuntimeProfileRegistry.h](https://github.com/Aquat1c/qohcaster/blob/main/src/RuntimeProfileRegistry.h) | selection state and function resolution for the running build |
+| [qoh99_build_se.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99_build_se.h) | `verifyCodeBytes`, the byte comparison used before hooking |
 | `src/qoh99/` | further local views of the model; see [Content and compatibility](Content-and-Compatibility#game-model-headers) |
 
 Rules for `qoh99_game.h`:
@@ -86,6 +86,6 @@ A refusal has two readers. The player needs one sentence: whether their game is 
 
 | File | Holds |
 | --- | --- |
-| [qoh99_game.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99_game.h) | address aliases, region roles, derived region lists |
-| [RuntimeProfileRegistry.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/RuntimeProfileRegistry.h) | identity lookup, selection, resolution, refusal text |
-| [qoh99_build_se.h](https://github.com/Aquat1c/Queens-of-Heart-99-SE-Netplay/blob/main/src/qoh99_build_se.h) | code byte verification |
+| [qoh99_game.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99_game.h) | address aliases, region roles, derived region lists |
+| [RuntimeProfileRegistry.h](https://github.com/Aquat1c/qohcaster/blob/main/src/RuntimeProfileRegistry.h) | identity lookup, selection, resolution, refusal text |
+| [qoh99_build_se.h](https://github.com/Aquat1c/qohcaster/blob/main/src/qoh99_build_se.h) | code byte verification |
